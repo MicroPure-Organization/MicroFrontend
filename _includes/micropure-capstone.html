@@ -31,6 +31,45 @@
 <div class="ocs__callout">{{ data.Callout | escape }}</div>
 </div>
 
+{% assign about = data.About %}
+<div class="ocs__card" id="about">
+<div class="ocs__badge">{{ about.Eyebrow | escape }}</div>
+<h2 class="ocs__section-title">About MicroPure Genomics</h2>
+<p class="ocs__lead"><strong>{{ about.Mission | escape }}</strong></p>
+<p>{{ about.Summary | escape }}</p>
+<div class="ocs__grid ocs__grid--standard cols-3">
+<div class="ocs__grid-cell ocs__grid-cell--header">Organization background</div>
+{% for item in about.Facts %}<div class="ocs__grid-cell{% if item.tone == 'accent' %} ocs__grid-cell--accent{% endif %}"><strong>{{ item.title | escape }}</strong><p>{{ item.text | escape }}</p>
+{% if item.link %}<a class="ocs__btn small alert-yellow fill" href="{{ item.link.href }}" target="_blank" rel="noopener noreferrer">{{ item.link.label | escape }}</a>{% endif %}</div>
+{% endfor %}</div>
+<h3 class="ocs__section-title">{{ about.Problem.Title | escape }}</h3>
+<p>{{ about.Problem.Text | escape }}</p>
+<div class="ocs__grid ocs__grid--standard cols-3">
+{% for item in about.Problem.Points %}<div class="ocs__grid-cell{% if item.tone == 'accent' %} ocs__grid-cell--accent{% endif %}"><strong>{{ item.title | escape }}</strong><p>{{ item.text | escape }}</p></div>
+{% endfor %}</div>
+</div>
+
+{% assign tech = data.Technology %}
+<div class="ocs__card" id="technology">
+<h2 class="ocs__section-title">{{ tech.Title | escape }}</h2>
+<p class="ocs__lead">{{ tech.Text | escape }}</p>
+<p>{% for pill in tech.Pills %}<span class="ocs__status-pill">{{ pill | escape }}</span> {% endfor %}</p>
+<div class="ocs__links">
+{% for link in tech.Links %}<a class="ocs__btn medium{% if forloop.first %} alert-green fill{% endif %}" href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }}</a>
+{% endfor %}</div>
+</div>
+
+<div class="ocs__card" id="founders">
+<h2 class="ocs__section-title">The founders</h2>
+<div class="ocs__grid ocs__grid--standard cols-2">
+{% for person in data.Founders %}<div class="ocs__grid-cell{% if forloop.first %} ocs__grid-cell--accent{% endif %}">
+<strong>{{ person.name | escape }}</strong> <span class="ocs__status-pill">{{ person.role | escape }}</span>
+<p>{{ person.text | escape }}</p>
+<a class="ocs__btn small" href="{{ person.link }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</div>
+{% endfor %}</div>
+</div>
+
 <div class="ocs__card" id="redesign">
 <h2 class="ocs__section-title">Site findings</h2>
 <div class="ocs__grid ocs__grid--standard cols-2">
@@ -101,13 +140,11 @@
 </div>
 
 <div class="ocs__card" id="kanban">
-<h2 class="ocs__section-title">Project board</h2>
+<h2 class="ocs__section-title">Project kanban</h2>
 <p class="ocs__lead">{{ data.Kanban.text | escape }}</p>
 <div class="ocs__links">
-<a class="ocs__btn medium alert-green fill" href="{{ data.Kanban.href }}" target="_blank" rel="noopener noreferrer">Open the {{ data.Kanban.label | escape }}</a>
+<a class="ocs__btn medium alert-green fill" href="{{ data.Kanban.href }}" target="_blank" rel="noopener noreferrer">{{ data.Kanban.label | escape }}</a>
 <a class="ocs__btn medium" href="https://micropuregenomics.com/" target="_blank" rel="noopener noreferrer">MicroPure Genomics site</a>
-<a class="ocs__btn medium" href="{{ '/navigation/sass/buttons/' | relative_url }}">Buttons</a>
-<a class="ocs__btn medium" href="{{ '/navigation/sass/grids/' | relative_url }}">Grids</a>
 </div>
 </div>
 

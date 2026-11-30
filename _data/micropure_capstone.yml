@@ -11,13 +11,45 @@ Callout: "A stronger site should make deep science feel approachable: a visitor 
 
 # Project board for planning and tracking the work.
 Kanban:
-  label: "Project kanban"
+  label: "Open the kanban board"
   href: "https://github.com/orgs/MicroPure-Organization/projects/2/views/1"
-  text: "Issues, sprint progress, and who is working on what live on the MicroPure-Organization GitHub project board."
+  text: "Our capstone work is tracked as GitHub issues on the MicroPure-Organization project board."
+
+# Organization background, summarized from https://micropuregenomics.com/ (sections: about, technology, team).
+About:
+  Eyebrow: "Next generation sample preparation"
+  Mission: "Simplifying genomics. Expanding what's possible."
+  Summary: "MicroPure Genomics, Inc. is a startup building a simpler, gentler way to prepare DNA and RNA samples for genomic analysis. Before a genome can be read, the sample has to be purified, and today that step is slow, hands-on, and easy to get wrong."
+  Facts:
+    - { title: "Research origins", text: "The technology came out of electro-hydrodynamics research at the University of Florida.", tone: accent }
+    - { title: "Research funding", text: "Development has been supported by NSF and NIH research funding.", link: { label: "Research challenge", href: "https://www.sbir.gov/awards/201649" } }
+    - { title: "Incubator", text: "MicroPure is a member of EvoNexus, a technology startup incubator.", tone: accent }
+  Problem:
+    Title: "The problem: discovery waits on preparation"
+    Text: "Conventional sample prep relies on repeated pipetting, sample transfers, and multi-step processing, even when automated. Every hand-off is a chance for sample loss, degradation, or variability."
+    Points:
+      - { title: "Complex workflows", text: "Each transfer and preparation step adds work and potential error before analysis can begin.", tone: accent }
+      - { title: "Valuable genetic material", text: "High molecular weight workflows need long DNA to keep its length and integrity." }
+      - { title: "Broader access", text: "Simpler, more integrated prep could bring genomic tools to more settings.", tone: accent }
+
+Technology:
+  Title: "The approach: a different way to prepare"
+  Text: "MicroPure is developing µPrep, an integrated DNA and RNA sample preparation platform. It runs on Electro-Hydrodynamic Purification (EHP), which combines fluid flow with electric fields to purify samples without beads, pillars, filters, or gels. The goal is end-to-end preparation inside a single cartridge."
+  Pills: ["Beadless", "Pillarless", "Gel-free", "Single cartridge"]
+  Links:
+    - { label: "MicroPure technology", href: "https://micropuregenomics.com/#technology" }
+    - { label: "SBIR research challenge", href: "https://www.sbir.gov/awards/201649" }
+
+Founders:
+  - { name: "Ryan J. Montes, Ph.D.", role: "CEO & Co-Founder", text: "Invented MicroPure's EHP-based approach to sample preparation and leads the company's vision and commercialization.", link: "https://www.linkedin.com/in/ryanjmontes27/" }
+  - { name: "Jason E. Butler, Ph.D.", role: "CTO & Co-Founder", text: "Professor of chemical engineering at the University of Florida who discovered EHP and has researched it for over 25 years.", link: "https://www.linkedin.com/in/jason-e-butler-b5707b236/" }
 
 # Top navigation. "href" starting with "#" stays on this page; "/" links are site-relative; others open in a new tab.
 Nav:
   - { label: "Overview", href: "#overview" }
+  - { label: "About MicroPure", href: "#about" }
+  - { label: "Technology", href: "#technology" }
+  - { label: "Founders", href: "#founders" }
   - { label: "Findings", href: "#redesign" }
   - { label: "Prep Bench game", href: "#game" }
   - { label: "Visitor flow", href: "#flow" }

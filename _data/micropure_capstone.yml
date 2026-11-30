@@ -1,0 +1,83 @@
+# Config for the MicroPure Genomics capstone page (/capstone/micropure/).
+# Read by _includes/micropure-capstone.html. Edit here to change any text, link, or game round;
+# the include only arranges these values with shared ocs__ grammar (same layout as the SRFSC page).
+# Facts about MicroPure come from https://micropuregenomics.com/ (read 2026-11-30).
+Title: "MicroPure Genomics Website"
+TeamName: "MicroPure Genomics"
+Badge: "CSP Capstone 2026-2027"
+Tagline: "A site that explains, in one scroll, why sample preparation holds genomics back and how MicroPure's EHP technology makes it simpler and gentler."
+Team: ["Krish Kelageri", "Jasan Boprai", "Shourya Patel"]
+Callout: "A stronger site should make deep science feel approachable: a visitor who has never heard of electro-hydrodynamics should leave knowing the problem, the idea, and how to start a conversation."
+
+# Project board for planning and tracking the work.
+Kanban:
+  label: "Project kanban"
+  href: "https://github.com/orgs/MicroPure-Organization/projects/2/views/1"
+  text: "Issues, sprint progress, and who is working on what live on the MicroPure-Organization GitHub project board."
+
+# Top navigation. "href" starting with "#" stays on this page; "/" links are site-relative; others open in a new tab.
+Nav:
+  - { label: "Overview", href: "#overview" }
+  - { label: "Findings", href: "#redesign" }
+  - { label: "Prep Bench game", href: "#game" }
+  - { label: "Visitor flow", href: "#flow" }
+  - { label: "Kanban board", href: "https://github.com/orgs/MicroPure-Organization/projects/2/views/1" }
+  - { label: "Original site", href: "https://micropuregenomics.com/" }
+
+Stats:
+  - { value: "25+", label: "years of EHP research" }
+  - { value: "NSF & NIH", label: "research funding" }
+  - { value: "EvoNexus", label: "incubator member" }
+
+# Site findings. tone: accent highlights the cell; link is optional.
+Strengths:
+  - { title: "Problem-First Story", text: "\"Discovery Shouldn't Wait on Preparation\" frames the pain before the product, so visitors see why it matters.", tone: accent, link: { label: "The problem", href: "https://micropuregenomics.com/#about" } }
+  - { title: "Real Evidence", text: "Actual EHP microscopy footage shows the technology working instead of describing it with stock imagery.", link: { label: "Technology", href: "https://micropuregenomics.com/#technology" } }
+  - { title: "Credibility Row", text: "NSF and NIH funding, University of Florida research origins, and EvoNexus membership build trust early.", tone: accent, link: { label: "Funding", href: "https://micropuregenomics.com/#funding" } }
+  - { title: "Founders Up Front", text: "Short founder bios connect the science to the people who discovered and are commercializing it.", link: { label: "Team", href: "https://micropuregenomics.com/#team" } }
+
+Opportunities:
+  - { title: "Plain-Language Entry", text: "Add a one-sentence explanation of what µPrep does for a lab before terms like EHP and high molecular weight.", tone: accent }
+  - { title: "Audience Paths", text: "Give researchers, partners, and investors their own next step instead of a single contact anchor." }
+  - { title: "Search Visibility", text: "Most copy renders with JavaScript; a text-only fetch sees almost none of it, which hurts search and link previews.", tone: accent }
+
+Emphasis:
+  - { title: "Clarity", text: "Lead with the sample-prep problem and what changes when it is solved, in words a non-specialist can follow.", tone: accent }
+  - { title: "Proof", text: "Keep the microscopy footage, published research, and funding visible so the claims feel earned." }
+  - { title: "Connection", text: "Make \"Start a conversation\" obvious and say what happens after a visitor reaches out.", tone: accent }
+
+# Visitor flow, shown as four numbered steps (the standard grid fits up to 4 columns).
+Flow:
+  - "Visitor lands on the page"
+  - "Understands the sample-prep problem"
+  - "Sees how EHP and µPrep are different"
+  - "Starts a conversation with MicroPure"
+
+# Prep Bench game. Each round pairs one sample-prep problem with how MicroPure's approach answers it; ids must be unique.
+# Uses the shared match-game board (assets/js/capstone/srfsc/hazardMatchGame.js).
+Game:
+  Title: "Prep Bench: from bottleneck to breakthrough"
+  Intro: "Conventional sample prep is full of bottlenecks. Drag each problem onto the way MicroPure's flow-based approach answers it, or select a problem and then its answer. Every wrong match costs 10 points."
+  Words: { source: "problem", target: "answer", done: "solved", matched: "Solved.", complete: "Bench cleared!" }
+  # Reference table shown under the board, from the site's three problem areas (no answers given away).
+  TableHeaders: ["Problem area", "Why it matters", "What MicroPure aims for"]
+  Zones:
+    - { zone: "Complex workflows", distance: "Every transfer adds work and potential error", goal: "Fewer steps, one cartridge" }
+    - { zone: "Genetic material", distance: "Long DNA must keep its length and integrity", goal: "Gentle, flow-based purification" }
+    - { zone: "Broader access", distance: "Complex prep limits where genomics can happen", goal: "Simpler, integrated preparation" }
+  StartingScore: 100
+  Penalty: 10
+  Rounds:
+    - { id: "transfers", hazard: "Repeated pipetting and sample transfers", fix: "End-to-end prep in a single cartridge", zone: "Workflows", tip: "Each hand-off is a chance for loss or error; one cartridge removes them." }
+    - { id: "beads", hazard: "Beads that bind and release the DNA", fix: "Purify with fluid flow and electric fields", zone: "EHP", tip: "Electro-Hydrodynamic Purification separates without beads." }
+    - { id: "gels", hazard: "Gel and filter steps before analysis", fix: "Gel-free, filter-free separation", zone: "EHP", tip: "EHP needs no gels or filters, which shortens the workflow." }
+    - { id: "shearing", hazard: "Long DNA strands breaking during handling", fix: "Gentle purification that preserves length", zone: "Integrity", tip: "High molecular weight workflows depend on keeping strands intact." }
+    - { id: "access", hazard: "Prep that only specialized labs can run", fix: "A simpler, integrated platform (µPrep)", zone: "Access", tip: "Simpler preparation could bring genomic tools to more settings." }
+  # Ratings are checked top to bottom; the first with min at or below the final score wins.
+  Ratings:
+    - { min: 90, label: "Prep pro", tone: "good", text: "You know why sample prep is the bottleneck. Explore the science behind EHP." }
+    - { min: 60, label: "Getting there", tone: "warn", text: "Most bottlenecks are handled. Reread the problem areas, then try again." }
+    - { min: 0, label: "Back to the bench", tone: "bad", text: "Visit MicroPure's technology section to see how EHP works, then retry." }
+  Actions:
+    - { label: "Explore the science", href: "https://micropuregenomics.com/#technology" }
+    - { label: "Start a conversation", href: "https://micropuregenomics.com/#contact" }

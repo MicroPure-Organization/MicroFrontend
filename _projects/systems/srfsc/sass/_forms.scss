@@ -1,0 +1,86 @@
+// Forms (volunteer, report, RSVP) and the admin tools.
+.srfsc-form { display: flex; flex-direction: column; gap: 0.9rem; }
+.srfsc-field,
+.srfsc-rsvp {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $srfsc-text;
+
+  input, select, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 46px;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid rgba($srfsc-text, 0.22);
+    border-radius: 10px;
+    background: rgba($srfsc-bg, 0.92);
+    color: $srfsc-text;
+    font: inherit;
+    font-weight: 400;
+    font-size: 1rem; // 16px+ stops iOS from zooming into the field
+    box-shadow: none; // the site theme adds a glow under fields; keep them flat
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    &::placeholder { color: rgba($srfsc-muted, 0.7); }
+    &:hover { border-color: rgba($srfsc-text, 0.4); }
+    &:focus { outline: none; border-color: $srfsc-gold; box-shadow: 0 0 0 3px rgba($srfsc-gold, 0.25); }
+    // Only flag a field after the visitor has interacted with it.
+    &:user-invalid { border-color: lighten($srfsc-ember, 8%); box-shadow: 0 0 0 3px rgba($srfsc-ember, 0.2); }
+  }
+  textarea { min-height: 120px; resize: vertical; }
+}
+.srfsc-field { display: flex; flex-direction: column; gap: 0.4rem; }
+.srfsc-field__optional { color: $srfsc-muted; font-weight: 400; }
+.srfsc-field__hint { color: $srfsc-muted; font-size: 0.85rem; font-weight: 400; }
+.srfsc-form .ocs__btn[type="submit"] { align-self: flex-start; min-width: 12rem; }
+.srfsc-rsvp {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  .srfsc-form__status { grid-column: 1 / -1; }
+  @media (max-width: 560px) { grid-template-columns: 1fr; }
+}
+.srfsc-form__status {
+  min-height: 1.1em;
+  margin: 0;
+  font-size: 0.92rem;
+  &--pending { color: $srfsc-muted; }
+  &--success, &--error {
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid;
+    font-weight: 600;
+  }
+  &--success { color: lighten($srfsc-forest, 35%); background: rgba($srfsc-forest, 0.18); border-color: rgba($srfsc-forest, 0.7); }
+  &--error { color: lighten($srfsc-ember, 22%); background: rgba($srfsc-ember, 0.12); border-color: rgba($srfsc-ember, 0.6); }
+}
+
+.srfsc-admin-gate { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+.srfsc-admin { border-style: dashed; }
+.srfsc-admin__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 1.5rem;
+  h2 { font-size: 1.05rem; margin-top: 0.8rem; }
+  .srfsc-form + .srfsc-form { margin-top: 1.2rem; }
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+.srfsc-admin__row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 2fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid $srfsc-border;
+  font-size: 0.88rem;
+  @media (max-width: 700px) { grid-template-columns: 1fr; }
+}
+.srfsc-admin__muted { color: $srfsc-muted; }
+.srfsc-admin__status {
+  background: $srfsc-bg;
+  color: $srfsc-text;
+  border: 1px solid $srfsc-border;
+  border-radius: 6px;
+  padding: 0.3rem;
+}
+.srfsc-admin-key { width: min(100%, 360px); }

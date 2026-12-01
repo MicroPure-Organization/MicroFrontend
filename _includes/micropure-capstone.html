@@ -139,13 +139,8 @@
 {% endfor %}</div>
 </div>
 
-<div class="ocs__card" id="kanban">
-<h2 class="ocs__section-title">Project kanban</h2>
-<p class="ocs__lead">{{ data.Kanban.text | escape }}</p>
-<div class="ocs__links">
-<a class="ocs__btn medium alert-green fill" href="{{ data.Kanban.href }}" target="_blank" rel="noopener noreferrer">{{ data.Kanban.label | escape }}</a>
-<a class="ocs__btn medium" href="https://micropuregenomics.com/" target="_blank" rel="noopener noreferrer">MicroPure Genomics site</a>
-</div>
+<div id="kanban">
+{% include ocs_kanban_board.html url=data.Kanban.href title=data.Kanban.title %}
 </div>
 
 </div>

@@ -11,9 +11,9 @@ Callout: "A stronger site should make deep science feel approachable: a visitor 
 
 # Project board for planning and tracking the work.
 Kanban:
-  label: "Open the kanban board"
+  title: "MicroPure Project Board"
+  # Must be a public board owned by an organization: the page reads it from GitHub without signing in.
   href: "https://github.com/orgs/MicroPure-Organization/projects/2/views/1"
-  text: "Our capstone work is tracked as GitHub issues on the MicroPure-Organization project board."
 
 # Organization background, summarized from https://micropuregenomics.com/ (sections: about, technology, team).
 About:
@@ -53,7 +53,7 @@ Nav:
   - { label: "Findings", href: "#redesign" }
   - { label: "Prep Bench game", href: "#game" }
   - { label: "Visitor flow", href: "#flow" }
-  - { label: "Kanban board", href: "https://github.com/orgs/MicroPure-Organization/projects/2/views/1" }
+  - { label: "Kanban board", href: "#kanban" }
   - { label: "Original site", href: "https://micropuregenomics.com/" }
 
 Stats:

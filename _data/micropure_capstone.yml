@@ -1,5 +1,5 @@
 # Config for the MicroPure Genomics capstone page (/capstone/micropure/).
-# Read by _includes/micropure-capstone.html. Edit here to change any text, link, or game round;
+# Read by _includes/micropure-capstone.html. Edit here to change any text or link;
 # the include only arranges these values with shared ocs__ grammar (same layout as the SRFSC page).
 # Facts about MicroPure come from https://micropuregenomics.com/ (read 2026-11-30).
 Title: "MicroPure Genomics Website"
@@ -51,7 +51,6 @@ Nav:
   - { label: "Technology", href: "#technology" }
   - { label: "Founders", href: "#founders" }
   - { label: "Findings", href: "#redesign" }
-  - { label: "Prep Bench game", href: "#game" }
   - { label: "Visitor flow", href: "#flow" }
   - { label: "Kanban board", href: "#kanban" }
   - { label: "Original site", href: "https://micropuregenomics.com/" }
@@ -84,32 +83,3 @@ Flow:
   - "Understands the sample-prep problem"
   - "Sees how EHP and µPrep are different"
   - "Starts a conversation with MicroPure"
-
-# Prep Bench game. Each round pairs one sample-prep problem with how MicroPure's approach answers it; ids must be unique.
-# Uses the shared match-game board (assets/js/capstone/srfsc/hazardMatchGame.js).
-Game:
-  Title: "Prep Bench: from bottleneck to breakthrough"
-  Intro: "Conventional sample prep is full of bottlenecks. Drag each problem onto the way MicroPure's flow-based approach answers it, or select a problem and then its answer. Every wrong match costs 10 points."
-  Words: { source: "problem", target: "answer", done: "solved", matched: "Solved.", complete: "Bench cleared!" }
-  # Reference table shown under the board, from the site's three problem areas (no answers given away).
-  TableHeaders: ["Problem area", "Why it matters", "What MicroPure aims for"]
-  Zones:
-    - { zone: "Complex workflows", distance: "Every transfer adds work and potential error", goal: "Fewer steps, one cartridge" }
-    - { zone: "Genetic material", distance: "Long DNA must keep its length and integrity", goal: "Gentle, flow-based purification" }
-    - { zone: "Broader access", distance: "Complex prep limits where genomics can happen", goal: "Simpler, integrated preparation" }
-  StartingScore: 100
-  Penalty: 10
-  Rounds:
-    - { id: "transfers", hazard: "Repeated pipetting and sample transfers", fix: "End-to-end prep in a single cartridge", zone: "Workflows", tip: "Each hand-off is a chance for loss or error; one cartridge removes them." }
-    - { id: "beads", hazard: "Beads that bind and release the DNA", fix: "Purify with fluid flow and electric fields", zone: "EHP", tip: "Electro-Hydrodynamic Purification separates without beads." }
-    - { id: "gels", hazard: "Gel and filter steps before analysis", fix: "Gel-free, filter-free separation", zone: "EHP", tip: "EHP needs no gels or filters, which shortens the workflow." }
-    - { id: "shearing", hazard: "Long DNA strands breaking during handling", fix: "Gentle purification that preserves length", zone: "Integrity", tip: "High molecular weight workflows depend on keeping strands intact." }
-    - { id: "access", hazard: "Prep that only specialized labs can run", fix: "A simpler, integrated platform (µPrep)", zone: "Access", tip: "Simpler preparation could bring genomic tools to more settings." }
-  # Ratings are checked top to bottom; the first with min at or below the final score wins.
-  Ratings:
-    - { min: 90, label: "Prep pro", tone: "good", text: "You know why sample prep is the bottleneck. Explore the science behind EHP." }
-    - { min: 60, label: "Getting there", tone: "warn", text: "Most bottlenecks are handled. Reread the problem areas, then try again." }
-    - { min: 0, label: "Back to the bench", tone: "bad", text: "Visit MicroPure's technology section to see how EHP works, then retry." }
-  Actions:
-    - { label: "Explore the science", href: "https://micropuregenomics.com/#technology" }
-    - { label: "Start a conversation", href: "https://micropuregenomics.com/#contact" }

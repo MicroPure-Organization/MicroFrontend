@@ -1,11 +1,8 @@
 {% assign data = site.data.micropure_capstone %}
-{% assign game = data.Game %}
 {% comment %}
   Capstone page body for /capstone/micropure/.
   Every value comes from _data/micropure_capstone.yml. Same layout as srfsc-capstone.html, built only
   from shared ocs__ grammar (_sass/open-coding/elements): no page-specific classes or styles.
-  The Prep Bench game reuses the shared match-game board in assets/js/capstone/srfsc/hazardMatchGame.js;
-  data-word-* attributes swap its wording.
 {% endcomment %}
 <!-- markdownlint-disable MD033 -->
 <div class="ocs__container">
@@ -90,48 +87,6 @@
 {% endfor %}</div>
 </div>
 
-<div class="ocs__card" id="game">
-<h2 class="ocs__section-title">{{ game.Title | escape }}</h2>
-<p class="ocs__lead">{{ game.Intro | escape }}</p>
-<div class="ocs__dnd" data-hook="match-game" data-starting-score="{{ game.StartingScore }}" data-penalty="{{ game.Penalty }}"
-  data-word-source="{{ game.Words.source | escape }}" data-word-target="{{ game.Words.target | escape }}" data-word-done="{{ game.Words.done | escape }}"
-  data-word-matched="{{ game.Words.matched | escape }}" data-word-complete="{{ game.Words.complete | escape }}">
-<script type="application/json" data-hook="ratings">{{ game.Ratings | jsonify }}</script>
-<div class="ocs__dnd-header">
-<div>
-<p class="ocs__dnd-status" role="status" aria-live="polite" data-hook="status">Pick a {{ game.Words.source | escape }}, then pick its {{ game.Words.target | escape }}.</p>
-<p class="ocs__dnd-progress" data-hook="progress">0 of {{ game.Rounds | size }} {{ game.Words.done | escape }} · Score {{ game.StartingScore }}</p>
-</div>
-<button class="ocs__dnd-reset" type="button" data-hook="reset">Reset</button>
-</div>
-<div class="ocs__dnd-layout">
-<div class="ocs__dnd-panel">
-<h3 class="ocs__dnd-panel-title">Prep problems</h3>
-{% for round in game.Rounds %}<button class="ocs__drag-btn" type="button" draggable="true" aria-pressed="false" data-round="{{ round.id | escape }}">{{ round.hazard | escape }}</button>
-{% endfor %}</div>
-<div class="ocs__dnd-panel">
-<h3 class="ocs__dnd-panel-title">MicroPure's answer</h3>
-{% assign fixes = game.Rounds | sort: "fix" %}{% for round in fixes %}<button class="ocs__drop-btn" type="button" data-round="{{ round.id | escape }}" data-tip="{{ round.tip | escape }}">{{ round.fix | escape }} <span class="ocs__status-pill">{{ round.zone | escape }}</span></button>
-{% endfor %}</div>
-</div>
-</div>
-<div class="ocs__table-wrap">
-<table class="ocs__table">
-<thead><tr>{% for header in game.TableHeaders %}<th>{{ header | escape }}</th>{% endfor %}</tr></thead>
-<tbody>
-{% for row in game.Zones %}<tr><td>{{ row.zone | escape }}</td><td>{{ row.distance | escape }}</td><td>{{ row.goal | escape }}</td></tr>
-{% endfor %}</tbody>
-</table>
-</div>
-<div class="ocs__callout" data-hook="result" hidden>
-<h3 class="ocs__section-title"><span data-hook="rating-label"></span> <span class="ocs__status-pill" data-hook="rating-score"></span></h3>
-<p data-hook="rating-text"></p>
-<div class="ocs__links">
-{% for action in game.Actions %}<a class="ocs__btn medium{% if forloop.first %} alert-green fill{% endif %}" href="{{ action.href }}" target="_blank" rel="noopener noreferrer">{{ action.label | escape }}</a>
-{% endfor %}</div>
-</div>
-</div>
-
 <div class="ocs__card" id="flow">
 <h2 class="ocs__section-title">Visitor flow</h2>
 <div class="ocs__grid ocs__grid--standard cols-4">
@@ -144,5 +99,4 @@
 </div>
 
 </div>
-<script type="module" src="{{ '/assets/js/capstone/srfsc/hazardMatchGame.js' | relative_url }}"></script>
 <!-- markdownlint-enable MD033 -->

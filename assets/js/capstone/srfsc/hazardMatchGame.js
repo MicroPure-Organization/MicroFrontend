@@ -2,9 +2,7 @@
 // hazardMatchGame.js
 // RESPONSIBILITY: Connect the Yard Walk ocs__dnd markup to the game rules.
 // Supports drag-and-drop and select-then-select (keyboard and touch),
-// as the ocs__dnd grammar requires. Markup and text come from the page;
-// optional data-word-* attributes let other capstones reuse the board
-// (defaults keep the Yard Walk wording).
+// as the ocs__dnd grammar requires. Markup and text come from the page.
 // ============================================
 import { createGame, tryMatch, currentScore, isComplete, rateScore } from './hazardMatchRules.js';
 
@@ -26,16 +24,6 @@ function mountYardWalk(board) {
     penalty: readRequiredNumber(board, 'data-penalty'),
   };
 
-  // Reusable wording: source/target nouns, the progress verb, and the finish line.
-  const words = {
-    source: board.dataset.wordSource || 'hazard',
-    target: board.dataset.wordTarget || 'fix',
-    done: board.dataset.wordDone || 'fixed',
-    matched: board.dataset.wordMatched || 'Fixed.',
-    complete: board.dataset.wordComplete || 'Yard cleared!',
-  };
-  const prompt = `Pick a ${words.source}, then pick its ${words.target}.`;
-
   let game = createGame(config);
   let selected = null;
 
@@ -53,7 +41,7 @@ function mountYardWalk(board) {
 
   function render() {
     const score = currentScore(game);
-    hook('progress').textContent = `${game.matched.length} of ${config.roundIds.length} ${words.done} · Score ${score}`;
+    hook('progress').textContent = `${game.matched.length} of ${config.roundIds.length} fixed · Score ${score}`;
     for (const button of [...sources, ...targets]) {
       const done = game.matched.includes(button.dataset.round);
       button.disabled = done;
@@ -77,9 +65,9 @@ function mountYardWalk(board) {
     if (outcome.ignored) return;
     game = outcome.game;
     if (outcome.correct) {
-      announce(isComplete(game) ? `${words.complete} ${target.dataset.tip}` : `${words.matched} ${target.dataset.tip}`);
+      announce(isComplete(game) ? `Yard cleared! ${target.dataset.tip}` : `Fixed. ${target.dataset.tip}`);
     } else {
-      announce(`Not quite: that ${words.target} doesn't solve "${source.textContent.trim()}". Minus ${config.penalty} points.`);
+      announce(`Not quite: that fix doesn't solve "${source.textContent.trim()}". Minus ${config.penalty} points.`);
     }
     render();
   }
@@ -87,14 +75,14 @@ function mountYardWalk(board) {
   function reset() {
     game = createGame(config);
     select(null);
-    announce(prompt);
+    announce('Pick a hazard, then pick its fix.');
     render();
   }
 
   for (const source of sources) {
     source.addEventListener('click', () => {
       select(selected === source ? null : source);
-      if (selected) announce(`Selected "${source.textContent.trim()}". Now pick its ${words.target}.`);
+      if (selected) announce(`Selected "${source.textContent.trim()}". Now pick its fix.`);
     });
     source.addEventListener('dragstart', (event) => {
       select(source);
@@ -106,7 +94,7 @@ function mountYardWalk(board) {
   for (const target of targets) {
     target.addEventListener('click', () => {
       if (!selected) {
-        announce(`Pick a ${words.source} first, then its ${words.target}.`);
+        announce('Pick a hazard first, then its fix.');
         return;
       }
       place(selected, target);
@@ -129,4 +117,4 @@ function mountYardWalk(board) {
   render();
 }
 
-document.querySelectorAll('[data-hook="srfsc-yard-walk"], [data-hook="match-game"]').forEach(mountYardWalk);
+document.querySelectorAll('[data-hook="srfsc-yard-walk"]').forEach(mountYardWalk);

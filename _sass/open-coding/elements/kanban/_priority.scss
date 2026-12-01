@@ -1,0 +1,27 @@
+// Local addition (MicroFrontend), not part of the upstream OCS kanban element:
+// priority colors. assets/js/kanban-board.js sets data-priority on a card whose
+// Priority field names a level, and draws the value as .ocs__kanban-priority.
+// Fixed hues (not the theme accent) so the four levels stay distinct under any
+// saved theme; text is the hue mixed toward the theme's text color so it stays
+// readable on both light and dark panels.
+$kanban-priorities: (
+  critical: #e5484d,
+  high: #f76b15,
+  medium: #e2a336,
+  low: #30a46c,
+);
+
+// The colored edge on a card's left side.
+$kanban-priority-edge: 4px;
+
+@each $level, $color in $kanban-priorities {
+  .ocs__kanban-item[data-priority="#{$level}"] {
+    border-left: $kanban-priority-edge solid $color;
+
+    .ocs__kanban-priority {
+      background: kanban-mix($color, 14%);
+      border-color: $color;
+      color: kanban-mix($color, 70%, var(--pref-text-color));
+    }
+  }
+}

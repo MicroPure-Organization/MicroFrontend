@@ -269,7 +269,9 @@ export function normalizeBoard({ project, fields, items }, { filterName = '', ur
     if (!column) continue;
     const content = item.content || {};
     const draft = item.content_type === 'DraftIssue';
+    // Local change (MicroFrontend): the issue's author comes first, then the People field and assignees.
     const people = [
+      content.user?.login,
       ...(valueOf(item, picked.people)?.options || []).map(optionName),
       ...(content.assignees || []).map((person) => person.login),
     ].filter((name, i, all) => name && all.indexOf(name) === i);
@@ -550,6 +552,16 @@ function evidence(card, say) {
   return row;
 }
 
+// Local change (MicroFrontend): a Priority value ("P0 Critical", "High" ...) as
+// one of four levels, so the card and its pill can take that level's color.
+// Anything else stays a plain note.
+const PRIORITY_LEVELS = ['critical', 'high', 'medium', 'low'];
+function priorityLevel({ name, value }) {
+  if (name.toLowerCase() !== 'priority') return null;
+  const words = value.toLowerCase();
+  return PRIORITY_LEVELS.find((level) => words.includes(level)) || null;
+}
+
 // One card: a link to the issue, pull request or draft. Above the name, its
 // group (when every group is showing) and its number; under it, its people,
 // once done the day it shipped, the card_fields the board has, then its
@@ -564,7 +576,17 @@ function cardLink(card, showGroup, say) {
   link.appendChild(el('div', 'ocs__kanban-name', card.title));
   const note = [card.people.join(', '), card.shipped && shortDay(card.shipped)].filter(Boolean).join(' · ');
   if (note) link.appendChild(el('div', 'ocs__kanban-note', note));
-  card.details.forEach(({ name, value }) => link.appendChild(el('div', 'ocs__kanban-note', say('card_field', { name, value }))));
+  card.details.forEach((detail) => {
+    const level = priorityLevel(detail);
+    if (!level) {
+      link.appendChild(el('div', 'ocs__kanban-note', say('card_field', detail)));
+      return;
+    }
+    link.dataset.priority = level;
+    const row = el('div', 'ocs__kanban-evidence');
+    row.appendChild(el('span', 'ocs__status-pill ocs__kanban-priority', detail.value));
+    link.appendChild(row);
+  });
   const proof = evidence(card, say);
   if (proof) link.appendChild(proof);
   return link;

@@ -1,7 +1,7 @@
 # Config for the MicroPure Genomics capstone page (/capstone/micropure/).
 # Read by _includes/micropure-capstone.html. Edit here to change any text or link;
 # the include only arranges these values with shared ocs__ grammar (same layout as the SRFSC page).
-# Facts about MicroPure come from https://micropuregenomics.com/ (read 2026-11-30).
+# Facts about MicroPure come from https://micropuregenomics.com/ (home, about, technology, funding, team, press views; read 2026-12-01).
 Title: "MicroPure Genomics Website"
 TeamName: "MicroPure Genomics"
 Badge: "CSP Capstone 2026-2027"
@@ -15,15 +15,36 @@ Kanban:
   # Must be a public board owned by an organization: the page reads it from GitHub without signing in.
   href: "https://github.com/orgs/MicroPure-Organization/projects/2/views/1"
 
-# Organization background, summarized from https://micropuregenomics.com/ (sections: about, technology, team).
+# Organization background, summarized from the site's About, Funding, Team, and Press views. Shown first on the page.
 About:
   Eyebrow: "Next generation sample preparation"
   Mission: "Simplifying genomics. Expanding what's possible."
-  Summary: "MicroPure Genomics, Inc. is a startup building a simpler, gentler way to prepare DNA and RNA samples for genomic analysis. Before a genome can be read, the sample has to be purified, and today that step is slow, hands-on, and easy to get wrong."
+  Summary: "MicroPure Genomics, Inc. is an early-stage company building a simpler, gentler way to prepare DNA and RNA samples for genomic analysis. Before a genome can be read, the sample has to be purified, and today that step is slow, hands-on, and easy to get wrong."
+  Vision: "Genomic analysis. Anytime. Anywhere. By anyone."
+  Story:
+    Title: "From university research to a company"
+    Paragraphs:
+      - "Around 2016, Dr. Jason Butler's research group at the University of Florida discovered Electro-Hydrodynamic Purification (EHP): a way to separate, concentrate, and purify molecules using electric fields and fluid flow, without the beads, columns, or gels most methods rely on."
+      - "Dr. Ryan Montes worked with Butler on that science at UF, then built industry experience where genomics meets microfluidics. He saw EHP as more than a purification trick: it could anchor a fully integrated microfluidic platform for genomic sample preparation."
+      - "In 2021 Montes and Butler co-founded MicroPure Genomics, with Montes as CEO. The company has since added its own work in fluid handling, thermal control, and molecular processing on top of EHP."
+    Link: { label: "Read the founders' story (UF)", href: "https://che.ufl.edu/alumni-spotlight-ryan-j-montes-ph-d/" }
   Facts:
-    - { title: "Research origins", text: "The technology came out of electro-hydrodynamics research at the University of Florida.", tone: accent }
-    - { title: "Research funding", text: "Development has been supported by NSF and NIH research funding.", link: { label: "Research challenge", href: "https://www.sbir.gov/awards/201649" } }
-    - { title: "Incubator", text: "MicroPure is a member of EvoNexus, a technology startup incubator.", tone: accent }
+    - { title: "Founded 2021", text: "Co-founded by Ryan Montes (CEO) and Jason Butler (CTO) to commercialize EHP.", tone: accent }
+    - { title: "University of Florida roots", text: "EHP came out of chemical engineering research at UF, where Butler is a professor." }
+    - { title: "$2M+ in research funding", text: "Four competitive NSF and NIH awards since 2023, all non-dilutive (no equity given up).", tone: accent, link: { label: "Funding", href: "https://micropuregenomics.com/#funding" } }
+    - { title: "EvoNexus incubator", text: "Joined the EvoNexus startup incubator in July 2025, widening its startup network." }
+    - { title: "Published science", text: "Six peer-reviewed papers (2010-2021) on EHP's physics and experiments back the approach.", tone: accent, link: { label: "Research", href: "https://micropuregenomics.com/#technology" } }
+    - { title: "In the press", text: "µPrep was featured in GenomeWeb in November 2026.", link: { label: "GenomeWeb", href: "https://www.genomeweb.com/technology/sample-preparation/gnw-micropure-genomics-microprep-long-read-20261116/" } }
+  # Milestones, oldest first. amount is optional.
+  Timeline:
+    - { date: "~2016", event: "EHP discovered", detail: "Butler's group at the University of Florida", href: "https://micropuregenomics.com/#about" }
+    - { date: "2021", event: "MicroPure founded", detail: "Montes and Butler co-found the company", href: "https://micropuregenomics.com/#about" }
+    - { date: "Feb 2023", event: "NSF SBIR Phase I", detail: "Rapid, end-to-end sample prep for sequencing", amount: "$274,199", href: "https://www.sbir.gov/awards/201649" }
+    - { date: "Jun 2025", event: "NSF SBIR Phase II", detail: "Grant for the next stage of development", amount: "$1.25M", href: "https://www.businesswire.com/news/home/20250624039254/en/MicroPure-Genomics-Awarded-Competitive-%241.25M-SBIR-Phase-II-Grant-from-the-National-Science-Foundation" }
+    - { date: "Jul 2025", event: "Joins EvoNexus", detail: "Startup incubator membership", href: "https://www.linkedin.com/feed/update/urn:li:activity:7366492198776778752/" }
+    - { date: "Sep 2025", event: "NIH SBIR Phase I", detail: "Supports the next stage of research", amount: "~$300K", href: "https://www.linkedin.com/feed/update/urn:li:activity:7376287992807739392/" }
+    - { date: "Aug 2026", event: "NSF Phase II TECP", detail: "Technology Enhancement for Commercial Partnerships", amount: "$250K", href: "https://www.linkedin.com/feed/update/urn:li:activity:7498798128863555584/" }
+    - { date: "Nov 2026", event: "Featured in GenomeWeb", detail: "Coverage of the µPrep platform", href: "https://www.genomeweb.com/technology/sample-preparation/gnw-micropure-genomics-microprep-long-read-20261116/" }
   Problem:
     Title: "The problem: discovery waits on preparation"
     Text: "Conventional sample prep relies on repeated pipetting, sample transfers, and multi-step processing, even when automated. Every hand-off is a chance for sample loss, degradation, or variability."
@@ -40,36 +61,48 @@ Technology:
     - { label: "MicroPure technology", href: "https://micropuregenomics.com/#technology" }
     - { label: "SBIR research challenge", href: "https://www.sbir.gov/awards/201649" }
 
+# People, summarized from the site's Team view. link is each person's LinkedIn.
 Founders:
   - { name: "Ryan J. Montes, Ph.D.", role: "CEO & Co-Founder", text: "Invented MicroPure's EHP-based approach to sample preparation and leads the company's vision and commercialization.", link: "https://www.linkedin.com/in/ryanjmontes27/" }
   - { name: "Jason E. Butler, Ph.D.", role: "CTO & Co-Founder", text: "Professor of chemical engineering at the University of Florida who discovered EHP and has researched it for over 25 years.", link: "https://www.linkedin.com/in/jason-e-butler-b5707b236/" }
+Leadership:
+  - { name: "Mike Nguyen", role: "Head of Engineering", text: "25+ years building genomic instruments and microfluidics, including at Illumina and Omniome (now PacBio).", link: "https://www.linkedin.com/in/mike-nguyen-1762283/" }
+  - { name: "Swati Ranade, Ph.D.", role: "Head of Science", text: "20+ years developing and commercializing genomics technologies such as NGS, single-cell, and spatial tools.", link: "https://www.linkedin.com/in/swati-ranade-ph-d-pmp-8b77821/" }
+  - { name: "John Powers", role: "CRO / COO", text: "Executive who has built global sales teams, scaled technology companies, and led acquisitions.", link: "https://www.linkedin.com/in/johnppowers1/" }
+Advisors:
+  - { name: "Mike Salter", text: "30+ years taking healthcare and diagnostic technologies through development, manufacturing, and launch.", link: "https://www.linkedin.com/in/mike-salter-8577495/" }
+  - { name: "Adam Lowe", text: "25+ years in life sciences commercialization; led NGS product management at Illumina and was CCO at Miroculus.", link: "https://www.linkedin.com/in/adam-lowe-4089942/" }
+  - { name: "Gene Dantsker, Ph.D.", text: "Entrepreneur and inventor with 95+ patents in microfluidics and medical devices.", link: "https://www.linkedin.com/in/gene-dantsker-34958/" }
+  - { name: "Aziz Al'Khafaji, Ph.D.", text: "Leads genomic methods development at the Broad Institute.", link: "https://www.linkedin.com/in/aziz-al-khafaji-9aba4765/" }
+  - { name: "Robert Fulton", text: "30+ years advancing DNA sequencing at WashU's McDonnell Genome Institute.", link: "https://www.linkedin.com/in/bob-fulton-3411b75/" }
+  - { name: "Wayne Woodard", text: "Founder and former CEO of Argonaut Manufacturing Services; 30+ years in life sciences operations.", link: "https://www.linkedin.com/in/wayne-woodard-0071555/" }
 
 # Top navigation. "href" starting with "#" stays on this page; "/" links are site-relative; others open in a new tab.
 Nav:
-  - { label: "Overview", href: "#overview" }
   - { label: "About MicroPure", href: "#about" }
+  - { label: "Capstone overview", href: "#overview" }
   - { label: "Technology", href: "#technology" }
-  - { label: "Founders", href: "#founders" }
+  - { label: "Team", href: "#team" }
   - { label: "Findings", href: "#redesign" }
   - { label: "Visitor flow", href: "#flow" }
   - { label: "Kanban board", href: "#kanban" }
   - { label: "Original site", href: "https://micropuregenomics.com/" }
 
 Stats:
+  - { value: "$2M+", label: "competitive research funding" }
+  - { value: "4", label: "NSF and NIH awards" }
   - { value: "25+", label: "years of EHP research" }
-  - { value: "NSF & NIH", label: "research funding" }
-  - { value: "EvoNexus", label: "incubator member" }
 
 # Site findings. tone: accent highlights the cell; link is optional.
 Strengths:
   - { title: "Problem-First Story", text: "\"Discovery Shouldn't Wait on Preparation\" frames the pain before the product, so visitors see why it matters.", tone: accent, link: { label: "The problem", href: "https://micropuregenomics.com/#about" } }
   - { title: "Real Evidence", text: "Actual EHP microscopy footage shows the technology working instead of describing it with stock imagery.", link: { label: "Technology", href: "https://micropuregenomics.com/#technology" } }
   - { title: "Credibility Row", text: "NSF and NIH funding, University of Florida research origins, and EvoNexus membership build trust early.", tone: accent, link: { label: "Funding", href: "https://micropuregenomics.com/#funding" } }
-  - { title: "Founders Up Front", text: "Short founder bios connect the science to the people who discovered and are commercializing it.", link: { label: "Team", href: "https://micropuregenomics.com/#team" } }
+  - { title: "Founders Up Front", text: "Founder, leadership, and advisor bios connect the science to experienced people from Illumina, the Broad Institute, and more.", link: { label: "Team", href: "https://micropuregenomics.com/#team" } }
 
 Opportunities:
   - { title: "Plain-Language Entry", text: "Add a one-sentence explanation of what µPrep does for a lab before terms like EHP and high molecular weight.", tone: accent }
-  - { title: "Audience Paths", text: "Give researchers, partners, and investors their own next step instead of a single contact anchor." }
+  - { title: "Audience Paths", text: "The contact form already sorts visitors by interest (research, pilots, funding, press); surface those paths on the home page too." }
   - { title: "Search Visibility", text: "Most copy renders with JavaScript; a text-only fetch sees almost none of it, which hurts search and link previews.", tone: accent }
 
 Emphasis:

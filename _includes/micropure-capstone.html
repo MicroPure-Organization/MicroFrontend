@@ -14,6 +14,37 @@
 {% endfor %}
 </nav>
 
+{% assign about = data.About %}
+<div class="ocs__card" id="about">
+<div class="ocs__badge">{{ about.Eyebrow | escape }}</div>
+<h2 class="ocs__section-title">About MicroPure Genomics</h2>
+<p class="ocs__lead"><strong>{{ about.Mission | escape }}</strong></p>
+<p>{{ about.Summary | escape }}</p>
+<h3 class="ocs__section-title">{{ about.Story.Title | escape }}</h3>
+{% for paragraph in about.Story.Paragraphs %}<p>{{ paragraph | escape }}</p>
+{% endfor %}<div class="ocs__links"><a class="ocs__btn small alert-green fill" href="{{ about.Story.Link.href }}" target="_blank" rel="noopener noreferrer">{{ about.Story.Link.label | escape }}</a></div>
+<div class="ocs__grid ocs__grid--standard cols-3">
+<div class="ocs__grid-cell ocs__grid-cell--header">Organization background</div>
+{% for item in about.Facts %}<div class="ocs__grid-cell{% if item.tone == 'accent' %} ocs__grid-cell--accent{% endif %}"><strong>{{ item.title | escape }}</strong><p>{{ item.text | escape }}</p>
+{% if item.link %}<a class="ocs__btn small alert-yellow fill" href="{{ item.link.href }}" target="_blank" rel="noopener noreferrer">{{ item.link.label | escape }}</a>{% endif %}</div>
+{% endfor %}</div>
+<h3 class="ocs__section-title">Milestones</h3>
+<div class="ocs__table-wrap">
+<table class="ocs__table">
+<thead><tr><th>When</th><th>Milestone</th><th>Details</th><th>Amount</th></tr></thead>
+<tbody>
+{% for row in about.Timeline %}<tr><td>{{ row.date | escape }}</td><td><a href="{{ row.href }}" target="_blank" rel="noopener noreferrer">{{ row.event | escape }}</a></td><td>{{ row.detail | escape }}</td><td>{{ row.amount | default: "—" | escape }}</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+<h3 class="ocs__section-title">{{ about.Problem.Title | escape }}</h3>
+<p>{{ about.Problem.Text | escape }}</p>
+<div class="ocs__grid ocs__grid--standard cols-3">
+{% for item in about.Problem.Points %}<div class="ocs__grid-cell{% if item.tone == 'accent' %} ocs__grid-cell--accent{% endif %}"><strong>{{ item.title | escape }}</strong><p>{{ item.text | escape }}</p></div>
+{% endfor %}</div>
+<div class="ocs__callout"><strong>The vision:</strong> {{ about.Vision | escape }}</div>
+</div>
+
 <div class="ocs__card" id="overview">
 <div class="ocs__badge">{{ data.Badge | escape }}</div>
 <h2 class="ocs__section-title">{{ data.TeamName | escape }}</h2>
@@ -28,24 +59,6 @@
 <div class="ocs__callout">{{ data.Callout | escape }}</div>
 </div>
 
-{% assign about = data.About %}
-<div class="ocs__card" id="about">
-<div class="ocs__badge">{{ about.Eyebrow | escape }}</div>
-<h2 class="ocs__section-title">About MicroPure Genomics</h2>
-<p class="ocs__lead"><strong>{{ about.Mission | escape }}</strong></p>
-<p>{{ about.Summary | escape }}</p>
-<div class="ocs__grid ocs__grid--standard cols-3">
-<div class="ocs__grid-cell ocs__grid-cell--header">Organization background</div>
-{% for item in about.Facts %}<div class="ocs__grid-cell{% if item.tone == 'accent' %} ocs__grid-cell--accent{% endif %}"><strong>{{ item.title | escape }}</strong><p>{{ item.text | escape }}</p>
-{% if item.link %}<a class="ocs__btn small alert-yellow fill" href="{{ item.link.href }}" target="_blank" rel="noopener noreferrer">{{ item.link.label | escape }}</a>{% endif %}</div>
-{% endfor %}</div>
-<h3 class="ocs__section-title">{{ about.Problem.Title | escape }}</h3>
-<p>{{ about.Problem.Text | escape }}</p>
-<div class="ocs__grid ocs__grid--standard cols-3">
-{% for item in about.Problem.Points %}<div class="ocs__grid-cell{% if item.tone == 'accent' %} ocs__grid-cell--accent{% endif %}"><strong>{{ item.title | escape }}</strong><p>{{ item.text | escape }}</p></div>
-{% endfor %}</div>
-</div>
-
 {% assign tech = data.Technology %}
 <div class="ocs__card" id="technology">
 <h2 class="ocs__section-title">{{ tech.Title | escape }}</h2>
@@ -56,11 +69,28 @@
 {% endfor %}</div>
 </div>
 
-<div class="ocs__card" id="founders">
-<h2 class="ocs__section-title">The founders</h2>
+<div class="ocs__card" id="team">
+<h2 class="ocs__section-title">The team</h2>
 <div class="ocs__grid ocs__grid--standard cols-2">
-{% for person in data.Founders %}<div class="ocs__grid-cell{% if forloop.first %} ocs__grid-cell--accent{% endif %}">
+<div class="ocs__grid-cell ocs__grid-cell--header">Founders</div>
+{% for person in data.Founders %}<div class="ocs__grid-cell ocs__grid-cell--accent">
 <strong>{{ person.name | escape }}</strong> <span class="ocs__status-pill">{{ person.role | escape }}</span>
+<p>{{ person.text | escape }}</p>
+<a class="ocs__btn small" href="{{ person.link }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</div>
+{% endfor %}</div>
+<div class="ocs__grid ocs__grid--standard cols-3">
+<div class="ocs__grid-cell ocs__grid-cell--header">Leadership</div>
+{% for person in data.Leadership %}<div class="ocs__grid-cell">
+<strong>{{ person.name | escape }}</strong> <span class="ocs__status-pill">{{ person.role | escape }}</span>
+<p>{{ person.text | escape }}</p>
+<a class="ocs__btn small" href="{{ person.link }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</div>
+{% endfor %}</div>
+<div class="ocs__grid ocs__grid--standard cols-3">
+<div class="ocs__grid-cell ocs__grid-cell--header">Advisors</div>
+{% for person in data.Advisors %}<div class="ocs__grid-cell">
+<strong>{{ person.name | escape }}</strong>
 <p>{{ person.text | escape }}</p>
 <a class="ocs__btn small" href="{{ person.link }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 </div>

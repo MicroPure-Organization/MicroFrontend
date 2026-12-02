@@ -1,6 +1,7 @@
 ---
 layout: opencs
-title: MicroPure Settings
+title: Settings
+noindex: true  # account page: kept out of search results (head-custom.html)
 description: Change your display name and your site preferences (theme, text, language, voice).
 permalink: /micropure/settings/
 hide: true

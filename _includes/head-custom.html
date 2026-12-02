@@ -1,3 +1,8 @@
+{%- if page.noindex %}
+<!-- Kept out of search results (front matter `noindex: true`, e.g. account pages) -->
+<meta name="robots" content="noindex">
+{%- endif %}
+
 <!-- Favicon for browser tabs and bookmarks -->
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
 

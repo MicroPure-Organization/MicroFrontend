@@ -1,6 +1,7 @@
 ---
 layout: opencs
-title: My MicroPure Profile
+title: My profile
+noindex: true  # account page: kept out of search results (head-custom.html)
 description: Save your research interests and find your next step with MicroPure.
 permalink: /micropure/profile/
 hide: true

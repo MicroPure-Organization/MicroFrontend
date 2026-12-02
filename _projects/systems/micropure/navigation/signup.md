@@ -1,6 +1,7 @@
 ---
 layout: opencs
-title: MicroPure Create an Account
+title: Create an account
+noindex: true  # account page: kept out of search results (head-custom.html)
 description: Create a free MicroPure member account to save your research interests and get suggested next steps.
 permalink: /micropure/signup/
 hide: true

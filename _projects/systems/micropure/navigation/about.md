@@ -1,6 +1,6 @@
 ---
 layout: opencs
-title: About MicroPure Genomics
+title: About the company
 description: How a University of Florida discovery became MicroPure Genomics - the founding story, funding milestones, and the vision of genomic analysis anytime, anywhere, by anyone.
 permalink: /micropure/about/
 hide: true

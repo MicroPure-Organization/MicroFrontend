@@ -1,6 +1,6 @@
 ---
 layout: opencs
-title: MicroPure Team
+title: "Team: founders, leadership, and advisors"
 description: The founders, leadership, and advisors behind MicroPure Genomics.
 permalink: /micropure/team/
 hide: true

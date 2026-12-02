@@ -1,6 +1,7 @@
 ---
 layout: opencs
-title: MicroPure Member Login
+title: Member login
+noindex: true  # account page: kept out of search results (head-custom.html)
 description: Sign in to your MicroPure account to save your research interests and get suggested next steps.
 permalink: /micropure/login/
 hide: true

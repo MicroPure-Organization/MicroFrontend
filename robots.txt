@@ -1,0 +1,10 @@
+---
+layout: null
+permalink: /robots.txt
+---
+# Search engines may crawl every public page. Account pages (login, signup, profile, settings)
+# carry a noindex meta tag instead of a Disallow rule, so crawlers can read it.
+User-agent: *
+Allow: /
+
+Sitemap: {{ "/sitemap.xml" | absolute_url }}

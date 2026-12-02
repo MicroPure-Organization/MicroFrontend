@@ -28,33 +28,9 @@ body:has(.mp-app) {
 }
 
 // ---------- 2. Site top bar (themes/minima/header.html) ----------
-// The company site's look: a plain bar on the panel color, text-colored links, and an
-// outlined Login button. All from tokens, so a saved theme recolors it too.
-body:has(.mp-app) .site-header {
-  background: var(--panel);
-  border-top: 0;
-  border-bottom: 1px solid var(--ui-border);
-
-  .site-nav .page-link {
-    color: var(--pref-text-color);
-    font-family: var(--pref-font-family);
-    font-size: 0.92rem;
-    font-weight: 500;
-    text-decoration: none;
-    &:hover, &:focus-visible { color: var(--pref-accent-color); }
-    &[aria-current="page"] { color: var(--pref-accent-color); box-shadow: inset 0 -2px 0 var(--pref-accent-color); }
-  }
-  #loginArea {
-    padding: 0.4rem 1rem;
-    border: 1.5px solid var(--pref-text-color);
-    border-radius: 6px;
-    &:hover, &:focus-visible { background: var(--pref-text-color); color: var(--panel); }
-  }
-  .site-nav .menu-icon svg path { fill: var(--pref-text-color); }
-  @media (max-width: 600px) {
-    .site-nav { background: var(--panel); border-color: var(--ui-border); }
-  }
-}
+// The top bar is the standard OCS site header (.site-header, OCS tinted glass from
+// _sass/open-coding/navbar.scss), not a MicroPure restyle: it takes the brand colors only
+// through the tokens above. MicroPure adds just the µ text mark in its logo slot.
 
 // Logo slot when micropure_navigation.logo is empty: µ in an accent square, then MICROPURE / GENOMICS.
 // line-height: the OCS .site-title sets 54px, which would spread the two lines apart.
@@ -133,6 +109,9 @@ body:has(.mp-nav--replaces-header) .site-header {
   @import "forms";
   @import "preferences";
 }
+
+// The home page keeps to one screen, so it starts closer to the top bar.
+.ocs__container.mp-app.mp-home { padding-top: 0.75rem; }
 
 // Saved site theme: the deep-blue brand panels keep white text. See _theme-bridge.scss.
 @import "theme-bridge";

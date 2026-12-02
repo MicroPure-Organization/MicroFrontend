@@ -31,6 +31,12 @@ body:has(.mp-app) {
 // The top bar is the standard OCS site header (.site-header, OCS tinted glass from
 // _sass/open-coding/navbar.scss), not a MicroPure restyle: it takes the brand colors only
 // through the tokens above. MicroPure adds just the µ text mark in its logo slot.
+// It keeps the OCS default tokens ($mp-header-tokens), so it looks the same as on every OCS page.
+html:not(.user-theme-active) body:has(.mp-app) .site-header {
+  @each $name, $value in $mp-header-tokens {
+    #{$name}: #{$value};
+  }
+}
 
 // Logo slot when micropure_navigation.logo is empty: µ in an accent square, then MICROPURE / GENOMICS.
 // line-height: the OCS .site-title sets 54px, which would spread the two lines apart.

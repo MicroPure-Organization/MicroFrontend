@@ -1,7 +1,9 @@
 <!--
-  Page banner for MicroPure sub-pages: OCS grammar (ocs__badge, h1, ocs__lead) on a brand panel.
+  Page banner for MicroPure sub-pages: OCS grammar (ocs__badge, h1, ocs__lead) on a brand panel,
+  with the page's picture (images/card-<panel>.svg, the same one its home hub card shows) on the right.
   Params: panel (technology|research|calendar|about|team|partner|account), eyebrow, title, lead.
   `panel` picks a .mp-banner--<panel> artwork (sass/_tokens.scss) so pages stay free of inline styles.
+  Account pages (login, sign-up, profile, settings) have no picture.
 -->
 <header class="mp-banner mp-banner--{{ include.panel }}">
   <div>
@@ -9,4 +11,7 @@
     <h1>{{ include.title }}</h1>
     {% if include.lead %}<p class="ocs__lead">{{ include.lead }}</p>{% endif %}
   </div>
+  {%- unless include.panel == "account" %}
+  <img class="mp-banner__picture" src="{{ '/images/projects/micropure/card-' | append: include.panel | append: '.svg' | relative_url }}" width="96" height="96" alt="">
+  {%- endunless %}
 </header>

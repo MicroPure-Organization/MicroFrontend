@@ -4,6 +4,8 @@ title: Partner with us
 description: Research collaborations, pilot projects, and funding partnerships with MicroPure Genomics, and a form that drafts your email to the team.
 permalink: /micropure/partner/
 hide: true
+# Capstone category gives the full-width layout (capstone-page), like the home page.
+categories: [Capstone]
 ---
 
 <!-- markdownlint-disable MD033 -->

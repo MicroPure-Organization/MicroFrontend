@@ -4,6 +4,8 @@ title: "Team: founders, leadership, and advisors"
 description: The founders, leadership, and advisors behind MicroPure Genomics.
 permalink: /micropure/team/
 hide: true
+# Capstone category gives the full-width layout (capstone-page), like the home page.
+categories: [Capstone]
 ---
 
 <!-- markdownlint-disable MD033 -->

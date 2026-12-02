@@ -179,21 +179,32 @@
 }
 
 // ---------- Page banner: a brand panel holding ocs__badge, h1, and ocs__lead ----------
+// Text on the left, the page's picture on the right; height follows the content (no fixed
+// min-height, which left an empty band above the title).
 .mp-banner {
-  display: flex;
-  align-items: flex-end;
-  min-height: 190px;
-  margin-bottom: 1.5rem;
-  padding: 1.75rem 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1.25rem;
+  padding: 1.75rem 2.25rem;
   border-radius: 1rem;
 
   @each $name, $panel in $mp-panels {
     &--#{$name} { @include mp-panel($name); }
   }
-  @media (max-width: 600px) { padding: 1.25rem; min-height: 170px; }
+  @media (max-width: 600px) { grid-template-columns: 1fr; padding: 1.25rem; }
 
-  h1 { margin: 0; color: #fff; font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 800; line-height: 1.1; }
-  .ocs__lead { margin: 0.6rem 0 0; color: rgba(255, 255, 255, 0.88); }
+  .ocs__badge { margin-bottom: 0.7rem; }
+  h1 { margin: 0; color: #fff; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; }
+  .ocs__lead { max-width: 62ch; margin: 0.6rem 0 0; color: rgba(255, 255, 255, 0.88); }
+}
+
+.mp-banner__picture {
+  width: 120px;
+  height: 120px;
+  margin-right: 0.5rem;
+  @media (max-width: 600px) { display: none; } // phones keep the banner short
 }
 
 // OCS badges and leads on a brand panel: gold badge, white text (the panel is fixed artwork).

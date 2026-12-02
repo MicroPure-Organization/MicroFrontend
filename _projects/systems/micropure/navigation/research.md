@@ -4,6 +4,8 @@ title: Research behind EHP
 description: The peer-reviewed research behind Electro-Hydrodynamic Purification (EHP), with plain-language summaries and links to every paper.
 permalink: /micropure/research/
 hide: true
+# Capstone category gives the full-width layout (capstone-page), like the home page.
+categories: [Capstone]
 ---
 
 <!-- markdownlint-disable MD033 -->

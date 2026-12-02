@@ -17,6 +17,16 @@ $mp-brand-tokens: (
   "--ui-border": #dce4e9,
 );
 
+// The site top bar is the standard OCS banner (dark tinted glass, OCS blue links). MicroPure's light
+// brand tokens above would turn that glass gray, so the header gets the OCS default tokens back
+// (_sass/open-coding/theme/user-preferences.scss). A visitor's saved theme still wins.
+$mp-header-tokens: (
+  "--panel": #0b1220,
+  "--pref-text-color": #e6eef8,
+  "--pref-accent-color": #3b82f6,
+  "--glass-tint": rgba(11, 18, 32, 0.94),
+);
+
 // Headings use the company's display font; body text follows --pref-font-family.
 $mp-font-head: Manrope, "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 

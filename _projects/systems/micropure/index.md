@@ -1,8 +1,12 @@
 ---
 layout: opencs
-title: MicroPure Genomics
-description: MicroPure Genomics redesign hub. A simpler, gentler way to prepare DNA and RNA for genomic analysis, with the technology, research, milestones, team, and ways to partner.
+# SEO: the tab and search title reads "<title> | MicroPure Genomics" (site.title).
+title: Simpler, gentler DNA and RNA sample preparation
+description: MicroPure Genomics is building µPrep, a single-cartridge platform that purifies DNA and RNA with fluid flow and electric fields, with no beads, filters, or gels. Explore the technology, research, milestones, and team.
 permalink: /
+image: /images/projects/micropure/social-card.jpg
+seo:
+  type: WebSite
 # Capstone category keeps the full-width capstone layout now that the URL no longer contains /capstone/.
 categories: [Capstone]
 author: Krish Kelageri, Jasan Boprai, Shourya Patel
@@ -97,6 +101,7 @@ author: Krish Kelageri, Jasan Boprai, Shourya Patel
   {% include projects/micropure/mp-footer.html %}
 </div>
 {% include projects/micropure/mp-calendar-data.html %}
+{% include projects/micropure/mp-organization-ld.html %}
 
 <script type="module">
   import { initHomePage } from '{{site.baseurl}}/assets/js/projects/micropure/homePage.js';

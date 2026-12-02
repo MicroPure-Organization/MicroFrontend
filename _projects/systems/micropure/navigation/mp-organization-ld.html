@@ -1,0 +1,24 @@
+{%- comment -%}
+  Structured data (schema.org JSON-LD) describing MicroPure Genomics as an organization, for search
+  engines. Placed on the home page. Facts come from micropuregenomics.com and _data/micropure/team.yml.
+{%- endcomment -%}
+{%- assign team = site.data.micropure.team -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "MicroPure Genomics, Inc.",
+  "alternateName": "MicroPure",
+  "url": "https://micropuregenomics.com/",
+  "logo": {{ "/images/projects/micropure/social-card.jpg" | absolute_url | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "foundingDate": "2021",
+  "email": "rmontes@micropuregenomics.com",
+  "sameAs": ["https://www.linkedin.com/company/micropuregenomics/"],
+  "founder": [
+    {%- for person in team.founders %}
+    { "@type": "Person", "name": {{ person.name | jsonify }}, "jobTitle": {{ person.role | jsonify }}, "sameAs": {{ person.link | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>

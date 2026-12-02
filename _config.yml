@@ -15,8 +15,20 @@
 #   in _config.yml. It will appear in your document head meta (for Google search
 #   results) and in your feed.xml site description.
 
-title: Open Coding 
-description: "Class of 2026"
+# Site identity, used by jekyll-seo-tag for every page's <title>, og:site_name, and canonical links.
+title: MicroPure Genomics
+description: "MicroPure Genomics is building µPrep: simpler, gentler DNA and RNA sample preparation for genomics, powered by Electro-Hydrodynamic Purification (EHP)."
+# Origin the site is served from (no trailing slash); canonical URLs, the sitemap, and share
+# links are built as url + baseurl. Change to https://mpg.opencodingsociety.com once that custom
+# domain serves the site (and the deploy workflow gives this repository an empty baseurl).
+url: "https://micropure-organization.github.io"
+lang: en_US
+# jekyll-seo-tag: the organization behind the site, for search results and link previews.
+social:
+  name: MicroPure Genomics
+  links:
+    - https://www.linkedin.com/company/micropuregenomics/
+    - https://micropuregenomics.com/
 owner_name: Open Coding Society 
 github_username: open-coding-society 
 github_repo: "pages"
@@ -71,6 +83,12 @@ micropure_navigation:
   kanban: { title: Kanban, url: "https://github.com/orgs/MicroPure-Organization/projects/2/views/1" }
 
 future: true
+
+# SEO defaults for the MicroPure redesign pages: a share image for link previews, and a
+# web-page type for search engines (these are site pages, not blog articles).
+defaults:
+  - scope: { path: "_posts/projects/micropure" }
+    values: { image: /images/projects/micropure/social-card.jpg, seo: { type: WebPage } }
 
 # Single source of truth for the Google OAuth client id -- assets/js/api/config.js's
 # GOOGLE_CLIENT_ID and login.md's #g_id_onload data-client_id both pull from this at

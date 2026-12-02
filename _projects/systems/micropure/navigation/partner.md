@@ -1,6 +1,6 @@
 ---
 layout: opencs
-title: Partner with MicroPure
+title: Partner with us
 description: Research collaborations, pilot projects, and funding partnerships with MicroPure Genomics, and a form that drafts your email to the team.
 permalink: /micropure/partner/
 hide: true

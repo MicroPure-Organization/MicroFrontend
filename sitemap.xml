@@ -1,0 +1,23 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+{%- comment -%}
+  Sitemap of the MicroPure redesign: the home page, every public page under /micropure/ (pages with
+  `noindex: true`, the account pages, are left out), and the capstone write-up.
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for doc in site.posts %}
+  {%- assign under_micropure = doc.url | slice: 0, 11 %}
+  {%- if doc.url == "/" or under_micropure == "/micropure/" or doc.url == "/capstone/micropure/" %}
+  {%- unless doc.noindex %}
+  <url>
+    <loc>{{ doc.url | absolute_url | xml_escape }}</loc>
+    <changefreq>{% if doc.url == "/" or doc.url contains "calendar" %}weekly{% else %}monthly{% endif %}</changefreq>
+    <priority>{% if doc.url == "/" %}1.0{% else %}0.7{% endif %}</priority>
+  </url>
+  {%- endunless %}
+  {%- endif %}
+{%- endfor %}
+</urlset>

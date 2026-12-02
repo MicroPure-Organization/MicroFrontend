@@ -165,6 +165,30 @@ class MicropureNavigationTest
     end
   end
 
+  # SEO baseline: every page has its own title and description, account pages stay out of search,
+  # the home page carries the share image and Organization data, and robots.txt points at the sitemap.
+  def test_seo_baseline
+    config = YAML.load_file(File.join(@root, '_config.yml'))
+    raise 'site title must name MicroPure' unless config['title'] == 'MicroPure Genomics'
+    raise 'site url must be an absolute origin with no trailing slash' unless config['url'].to_s.match?(%r{\Ahttps://[^/]+\z})
+    project = File.join(@root, '_projects/systems/micropure')
+    Dir.glob(File.join(project, '{index.md,navigation/*.md}')).each do |path|
+      front = YAML.safe_load(File.read(path)[/\A---\n(.*?)\n---/m, 1])
+      name = File.basename(path)
+      raise "#{name} needs a title" if front['title'].to_s.strip.empty?
+      raise "#{name} needs a description of 50+ characters" if front['description'].to_s.length < 50
+      account = %w[login.md signup.md profile.md settings.md].include?(name)
+      raise "#{name}: account pages must be noindex, public pages must not" unless account == (front['noindex'] == true)
+    end
+    home = File.read(File.join(project, 'index.md'))
+    assert_includes home, 'image: /images/projects/micropure/social-card.jpg'
+    assert_includes home, '{% include projects/micropure/mp-organization-ld.html %}'
+    raise 'Missing the share image' unless File.exist?(File.join(project, 'images/social-card.jpg'))
+    assert_includes File.read(File.join(@root, '_includes/head-custom.html')), '<meta name="robots" content="noindex">'
+    assert_includes File.read(File.join(@root, 'robots.txt')), 'Sitemap: {{ "/sitemap.xml" | absolute_url }}'
+    assert_includes File.read(File.join(@root, 'sitemap.xml')), 'unless doc.noindex'
+  end
+
   def test_placement_switches_between_sidebar_and_top_bar
     assert_includes render, '<nav class="mp-nav mp-nav--sidebar"'
     @config['micropure_navigation']['placement'] = 'top'
@@ -180,7 +204,7 @@ end
    test_placement_switches_between_sidebar_and_top_bar test_top_bar_can_replace_site_header
    test_section_sidebar_follows_config test_site_header_shows_header_links_and_micropure_login
    test_member_accounts_start_switched_off test_settings_page_has_account_and_every_preference_control
-   test_calendar_data_is_valid test_pages_use_ocs_grammar_and_sass_only].each do |name|
+   test_calendar_data_is_valid test_pages_use_ocs_grammar_and_sass_only test_seo_baseline].each do |name|
   test = MicropureNavigationTest.new
   test.setup
   test.public_send(name)

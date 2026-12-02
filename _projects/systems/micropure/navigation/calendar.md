@@ -1,6 +1,6 @@
 ---
 layout: opencs
-title: MicroPure Calendar
+title: Calendar of milestones and events
 description: MicroPure Genomics milestones and events on one calendar - funding awards, company news, press coverage, and upcoming appearances.
 permalink: /micropure/calendar/
 hide: true

@@ -1,0 +1,28 @@
+// Calendar page: the OCS calendar (ocs__card ocs__calendar large) shows a school week of five
+// days; a month needs seven columns. Entry types (Funding, Company, Press, Event) are told apart
+// by mixes of the theme tokens, so they follow any saved theme.
+.ocs__calendar-days.mp-calendar__month {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0 0 1rem;
+  padding: 0; // it is an <ol> (days in order); drop the list indent
+  list-style: none;
+  @media (max-width: 600px) {
+    .ocs__calendar-day { min-height: 3rem; }
+    .ocs__calendar-item { font-size: 0; width: 0.6rem; height: 0.6rem; padding: 0; border-radius: 50%; }
+  }
+}
+.ocs__calendar-day.is-blank { visibility: hidden; }
+a.ocs__calendar-item { display: block; text-decoration: none; }
+
+// One accent mix per entry type: the calendar item, the event card's edge, and the key's pill.
+$mp-entry-types: (
+  "Funding": var(--pref-accent-color),
+  "Company": var(--text-muted),
+  "Press": color-mix(in srgb, var(--pref-accent-color) 45%, var(--pref-text-color)),
+  "Event": color-mix(in srgb, var(--pref-accent-color) 55%, var(--panel)),
+);
+@each $type, $color in $mp-entry-types {
+  .ocs__calendar-item[data-type="#{$type}"],
+  .ocs__event[data-type="#{$type}"] { border-left-color: #{$color}; }
+  .ocs__status-pill[data-type="#{$type}"] { border-color: #{$color}; }
+}

@@ -1,7 +1,8 @@
 {% assign data = site.data.micropure_capstone %}
+{% assign team = site.data.micropure.team %}
 {% comment %}
   Capstone page body for /capstone/micropure/.
-  Every value comes from _data/micropure_capstone.yml. Same layout as srfsc-capstone.html, built only
+  Every value comes from _data/micropure_capstone.yml (people from _data/micropure/team.yml). Same layout as srfsc-capstone.html, built only
   from shared ocs__ grammar (_sass/open-coding/elements): no page-specific classes or styles.
 {% endcomment %}
 <!-- markdownlint-disable MD033 -->
@@ -73,7 +74,7 @@
 <h2 class="ocs__section-title">The team</h2>
 <div class="ocs__grid ocs__grid--standard cols-2">
 <div class="ocs__grid-cell ocs__grid-cell--header">Founders</div>
-{% for person in data.Founders %}<div class="ocs__grid-cell ocs__grid-cell--accent">
+{% for person in team.founders %}<div class="ocs__grid-cell ocs__grid-cell--accent">
 <strong>{{ person.name | escape }}</strong> <span class="ocs__status-pill">{{ person.role | escape }}</span>
 <p>{{ person.text | escape }}</p>
 <a class="ocs__btn small" href="{{ person.link }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -81,7 +82,7 @@
 {% endfor %}</div>
 <div class="ocs__grid ocs__grid--standard cols-3">
 <div class="ocs__grid-cell ocs__grid-cell--header">Leadership</div>
-{% for person in data.Leadership %}<div class="ocs__grid-cell">
+{% for person in team.leadership %}<div class="ocs__grid-cell">
 <strong>{{ person.name | escape }}</strong> <span class="ocs__status-pill">{{ person.role | escape }}</span>
 <p>{{ person.text | escape }}</p>
 <a class="ocs__btn small" href="{{ person.link }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -89,7 +90,7 @@
 {% endfor %}</div>
 <div class="ocs__grid ocs__grid--standard cols-3">
 <div class="ocs__grid-cell ocs__grid-cell--header">Advisors</div>
-{% for person in data.Advisors %}<div class="ocs__grid-cell">
+{% for person in team.advisors %}<div class="ocs__grid-cell">
 <strong>{{ person.name | escape }}</strong>
 <p>{{ person.text | escape }}</p>
 <a class="ocs__btn small" href="{{ person.link }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>

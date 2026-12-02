@@ -1,0 +1,67 @@
+// Home hub: the hero brand panel and the hub cards' brand panels. Their contents are OCS
+// grammar (ocs__badge, ocs__lead, ocs__links of ocs__btn, ocs__stats, ocs__hub-card,
+// ocs__status-pill); only the panel artwork and white-on-blue text are set here.
+
+.mp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+  padding: 3rem 2.5rem 2.5rem;
+  border-radius: 1rem;
+  @include mp-panel("home");
+  @media (max-width: 820px) { grid-template-columns: 1fr; padding: 1.75rem 1.25rem 1.25rem; }
+
+  h1 {
+    margin: 0 0 0.75rem;
+    color: #fff;
+    font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 16ch;
+    em { color: $mp-panel-gold; font-style: normal; }
+  }
+  .ocs__lead { color: rgba(255, 255, 255, 0.9); }
+  .ocs__links { margin-top: 1.25rem; }
+  // Outlined buttons on the panel: white outline and text. The gold call to action is the
+  // company site's solid gold (the OCS alert-yellow tint is too faint on the dark panel).
+  .ocs__btn:not(.fill) { border-color: rgba(255, 255, 255, 0.75); background: transparent; color: #fff; }
+  .ocs__btn.alert-yellow.fill { border-color: $mp-panel-gold; background: $mp-panel-gold; color: $mp-panel-ink; }
+
+  // "By the numbers": ocs__stats on a darker glass layer.
+  .ocs__card {
+    margin: 0;
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(7, 18, 38, 0.55);
+    color: #fff;
+  }
+  .ocs__section-title { color: rgba(255, 255, 255, 0.78); }
+  .ocs__stats { grid-template-columns: 1fr; margin: 0; }
+  .ocs__stat { border-color: rgba(255, 255, 255, 0.15); background: transparent; text-align: left; }
+  .ocs__stat-value { color: $mp-panel-gold; }
+  .ocs__stat-label { color: rgba(255, 255, 255, 0.8); }
+  .ocs__text { margin-top: 0.9rem; color: #fff; a { color: $mp-panel-gold; font-weight: 600; } }
+}
+
+// Hub cards: OCS hub cards on brand panels, each with an ocs__status-pill status line.
+.mp-hub--three .ocs__hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  min-height: 200px;
+  border-color: transparent;
+  @media (max-width: 600px) { min-height: 120px; }
+
+  @each $name, $panel in $mp-panels {
+    &.mp-hub-card--#{$name} { @include mp-panel($name); }
+  }
+  &:hover, &:focus-visible { border-color: $mp-panel-gold; }
+  .ocs__hub-card-title { margin: 0; color: #fff; }
+  p { color: rgba(255, 255, 255, 0.88); }
+  .ocs__nav-card-kicker { color: rgba(255, 255, 255, 0.7); }
+  // Status lines can be longer than the shared pill expects, so they may wrap inside the card.
+  .ocs__status-pill { align-self: flex-start; max-width: 100%; margin-top: 0.35rem; white-space: normal; border-color: $mp-panel-gold; background: $mp-panel-gold; color: $mp-panel-ink; }
+}

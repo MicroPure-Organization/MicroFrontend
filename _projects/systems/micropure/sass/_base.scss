@@ -1,0 +1,36 @@
+// Small adjustments to OCS elements inside the MicroPure pages (nested in .ocs__container.mp-app).
+
+// Brand display font for page and card headings; text follows --pref-font-family.
+h1, h2, h3,
+.ocs__hub-card-title,
+.ocs__stat-value {
+  font-family: $mp-font-head;
+  letter-spacing: -0.015em;
+}
+// Another project's CSS ships a global `h1 { display: none }` and a glow; undo both here.
+h1 { display: block; text-shadow: none; }
+
+// ocs__btn and other elements set display, which would beat the [hidden] attribute.
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+// Section targets stop below the top of the window (the sidebar links jump to them).
+.mp-sections__target { scroll-margin-top: 6rem; }
+
+// ocs__event-list is sized for a chat column (34rem); here it fills its card.
+.ocs__event-list { max-width: none; }
+a.ocs__event { text-decoration: none; }
+a.ocs__event:hover { border-color: var(--pref-accent-color); }
+
+// The OCS hub grid is two columns; the MicroPure hub branches to six pages, three per row.
+.ocs__hub-grid.mp-hub--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  @media (max-width: 960px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}
+
+// A card's closing action row sits a little apart from the content above it.
+.ocs__card > .ocs__links:last-child { margin-top: 1rem; }

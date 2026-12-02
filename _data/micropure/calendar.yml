@@ -1,0 +1,21 @@
+# Calendar for the MicroPure redesign (/micropure/calendar/, and the home page lists).
+# Dated milestones from micropuregenomics.com (Funding and Press views, read 2026-12-01).
+# Add upcoming events here too; anything dated after today shows under "Coming up".
+#
+#   date     YYYY-MM-DD (required)
+#   title    short name shown on the calendar (required)
+#   type     Funding | Company | Press | Event (picks the color)
+#   detail   one sentence
+#   amount   optional, shown as a tag (funding awards)
+#   href     optional source or event link
+#
+# Example upcoming event:
+#   - { date: "2027-02-08", title: "AGBT 2027", type: Event, detail: "Meet the team at the Advances in Genome Biology and Technology meeting.", href: "https://www.agbt.org/" }
+entries:
+  - { date: "2023-02-22", title: "First NSF SBIR award", type: Funding, amount: "$274,199", detail: "NSF SBIR Phase I for rapid, end-to-end sample preparation for sequencing.", href: "https://www.sbir.gov/awards/201649" }
+  - { date: "2025-05-04", title: "Meet Ryan Montes (UF)", type: Press, detail: "University of Florida alumni spotlight on the path from campus research to MicroPure.", href: "https://che.ufl.edu/alumni-spotlight-ryan-j-montes-ph-d/" }
+  - { date: "2025-06-24", title: "NSF SBIR Phase II", type: Funding, amount: "$1.25M", detail: "A competitive grant for the next chapter of sample preparation.", href: "https://www.businesswire.com/news/home/20250624039254/en/MicroPure-Genomics-Awarded-Competitive-%241.25M-SBIR-Phase-II-Grant-from-the-National-Science-Foundation" }
+  - { date: "2025-07-21", title: "Joins EvoNexus", type: Company, detail: "MicroPure joins the EvoNexus incubator, widening its startup network.", href: "https://www.linkedin.com/feed/update/urn:li:activity:7366492198776778752/" }
+  - { date: "2025-09-19", title: "NIH SBIR Phase I", type: Funding, amount: "~$300K", detail: "An NIH award to advance MicroPure's sample-preparation research.", href: "https://www.linkedin.com/feed/update/urn:li:activity:7376287992807739392/" }
+  - { date: "2026-08-13", title: "NSF Phase II TECP", type: Funding, amount: "$250K", detail: "Technology Enhancement for Commercial Partnerships funding from NSF.", href: "https://www.linkedin.com/feed/update/urn:li:activity:7498798128863555584/" }
+  - { date: "2026-11-16", title: "µPrep in GenomeWeb", type: Press, detail: "GenomeWeb covers MicroPure's µPrep platform for long-read sample prep.", href: "https://www.genomeweb.com/technology/sample-preparation/gnw-micropure-genomics-microprep-long-read-20261116/" }

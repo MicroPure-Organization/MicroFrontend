@@ -1,0 +1,12 @@
+{%- comment -%}
+  One person on the Team page, as an OCS grid cell. Params: person (name, role, text, link from
+  _data/micropure/team.yml), founder (true uses the accent cell).
+{%- endcomment -%}
+<div class="ocs__grid-cell{% if include.founder %} ocs__grid-cell--accent{% endif %}">
+  <h3>{{ include.person.name | escape }}</h3>
+  <span class="ocs__status-pill">{{ include.person.role | escape }}</span>
+  <p class="ocs__text">{{ include.person.text | escape }}</p>
+  {%- if include.person.link %}
+  <a class="ocs__btn small" href="{{ include.person.link | escape }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  {%- endif %}
+</div>

@@ -4,6 +4,8 @@ title: Calendar of milestones and events
 description: MicroPure Genomics milestones and events on one calendar - funding awards, company news, press coverage, and upcoming appearances.
 permalink: /micropure/calendar/
 hide: true
+# Capstone category gives the full-width layout (capstone-page), like the home page.
+categories: [Capstone]
 ---
 
 <!-- markdownlint-disable MD033 -->

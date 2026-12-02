@@ -45,7 +45,19 @@ There is no plain CSS and no inline style; all styling is Sass in `sass/`.
 (`header_links`), the full link list (`links`), the brand text mark, the "On this page" sidebar
 (`sections`), and where the nav sits (`placement`). The top bar is the standard OCS site header
 (OCS tinted glass, `_sass/open-coding/navbar.scss`); it takes the brand only through the tokens, and
-MicroPure adds just the µ text mark in its logo slot. Do not restyle it in project Sass.
+MicroPure adds just the µ text mark in its logo slot. Do not restyle it in project Sass. The header
+keeps the OCS default tokens (`$mp-header-tokens` in `_tokens.scss`): without them the light brand
+tokens turn the OCS glass gray.
+
+## Page polish rules
+
+- Every page has `categories: [Capstone]` for the full-width layout; without it the OCS layout
+  narrows the page to about 690px and doubles its height.
+- Page banners (`mp-banner.html`) size to their text (no fixed height) and show the page's picture,
+  `images/card-<panel>.svg`, the same one as its home hub card. Account pages have no picture.
+- OCS card grids stretch to fill their row (`auto-fit` in `_base.scss`); grid-cell headings are
+  compact and in the text color; Team cells show an initials avatar (`mp-person.html`).
+- Form fields use the page tokens (`_forms.scss`), not the site's dark global input style.
 
 ## Home page
 

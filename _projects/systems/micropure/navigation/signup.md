@@ -5,6 +5,8 @@ noindex: true  # account page: kept out of search results (head-custom.html)
 description: Create a free MicroPure member account to save your research interests and get suggested next steps.
 permalink: /micropure/signup/
 hide: true
+# Capstone category gives the full-width layout (capstone-page), like the home page.
+categories: [Capstone]
 ---
 
 <!-- markdownlint-disable MD033 -->

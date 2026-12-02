@@ -4,6 +4,8 @@ title: "Technology: how EHP purifies DNA"
 description: How Electro-Hydrodynamic Purification (EHP) uses fluid flow and electric fields to purify DNA, and how MicroPure's µPrep cartridge builds on it.
 permalink: /micropure/technology/
 hide: true
+# Capstone category gives the full-width layout (capstone-page), like the home page.
+categories: [Capstone]
 ---
 
 <!-- markdownlint-disable MD033 -->

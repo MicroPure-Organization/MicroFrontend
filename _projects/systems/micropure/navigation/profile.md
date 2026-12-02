@@ -5,6 +5,8 @@ noindex: true  # account page: kept out of search results (head-custom.html)
 description: Save your research interests and find your next step with MicroPure.
 permalink: /micropure/profile/
 hide: true
+# Capstone category gives the full-width layout (capstone-page), like the home page.
+categories: [Capstone]
 ---
 
 <!-- markdownlint-disable MD033 -->

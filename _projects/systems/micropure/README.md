@@ -43,14 +43,23 @@ There is no plain CSS and no inline style; all styling is Sass in `sass/`.
 
 `micropure_navigation` in the repository root `_config.yml` controls the top bar links
 (`header_links`), the full link list (`links`), the brand text mark, the "On this page" sidebar
-(`sections`), and where the nav sits (`placement`). The top bar is restyled to the company site's
-look (white bar, ink links, outlined Login) in `sass/main.scss`.
+(`sections`), and where the nav sits (`placement`). The top bar is the standard OCS site header
+(OCS tinted glass, `_sass/open-coding/navbar.scss`); it takes the brand only through the tokens, and
+MicroPure adds just the µ text mark in its logo slot. Do not restyle it in project Sass.
+
+## Home page
+
+The home page (`index.md`) must fit one laptop screen with no scrolling: the hero (headline, one
+sentence, two buttons, and the cartridge picture) and six picture cards, each with a title and a
+short status line. Keep words few and leave figures (funding totals, counts) to the inner pages.
+Pictures are original SVG illustrations in `images/` (`hero-cartridge.svg`, `card-<page>.svg`).
 
 ## Calendar
 
 `_data/micropure/calendar.yml` holds dated entries (`date`, `title`, `type`, `detail`, optional
 `amount` and `href`). Types are Funding, Company, Press, and Event; each has its own color. Entries
-dated today or later show under "Coming up" on the home page and the calendar. No backend is needed.
+dated today or later show under "Coming up" on the calendar; the newest past entry is the
+Calendar card's status line on the home page. No backend is needed.
 
 ## Member accounts (switched off)
 

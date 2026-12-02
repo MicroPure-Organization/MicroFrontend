@@ -36,15 +36,15 @@ author: Krish Kelageri, Jasan Boprai, Shourya Patel
       alt="A µPrep cartridge: DNA gathers at the inlet while the rest of the sample flows out">
   </section>
 
-  <!-- Hub: one picture card per section, each with a short status line (findings: Audience Paths) -->
+  <!-- Hub: one picture card per section, with a one-line description and a status line
+       (findings: Audience Paths). Card text lives in _data/micropure/home.yml. -->
   <nav class="ocs__hub-grid mp-hub--three" aria-label="Explore MicroPure">
-    {%- assign cards = "technology|Technology|Beadless · gel-free,research|Research|Read the papers,calendar|Calendar|Loading the latest…,about|About MicroPure|Our story,team|Team|Meet the people,partner|Partner with us|Start a conversation" | split: "," -%}
-    {%- for card in cards %}
-    {%- assign parts = card | split: "|" %}
-    <a class="ocs__hub-card mp-hub-card--{{ parts[0] }}" href="{{ mp_root }}{{ parts[0] }}/">
-      <img class="mp-hub-card__picture" src="{{ mp_images }}card-{{ parts[0] }}.svg" width="96" height="96" alt="">
-      <span class="ocs__hub-card-title">{{ parts[1] }}</span>
-      <span class="ocs__status-pill"{% if parts[0] == "calendar" %} id="mp-hub-latest"{% endif %}>{{ parts[2] }}</span>
+    {%- for card in site.data.micropure.home.cards %}
+    <a class="ocs__hub-card mp-hub-card--{{ card.page }}" href="{{ mp_root }}{{ card.page }}/">
+      <img class="mp-hub-card__picture" src="{{ mp_images }}card-{{ card.page }}.svg" width="96" height="96" alt="">
+      <span class="ocs__hub-card-title">{{ card.title | escape }}</span>
+      <p>{{ card.description | escape }}</p>
+      <span class="ocs__status-pill"{% if card.page == "calendar" %} id="mp-hub-latest"{% endif %}>{{ card.status | escape }}</span>
     </a>
     {%- endfor %}
   </nav>

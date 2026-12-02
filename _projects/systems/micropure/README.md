@@ -50,8 +50,9 @@ MicroPure adds just the µ text mark in its logo slot. Do not restyle it in proj
 ## Home page
 
 The home page (`index.md`) must fit one laptop screen with no scrolling: the hero (headline, one
-sentence, two buttons, and the cartridge picture) and six picture cards, each with a title and a
-short status line. Keep words few and leave figures (funding totals, counts) to the inner pages.
+sentence, two buttons, and the cartridge picture) and six picture cards, each with a title, a
+one-sentence description, and a short status line (text in `_data/micropure/home.yml`). Keep words
+few and leave figures (funding totals, counts) to the inner pages.
 Pictures are original SVG illustrations in `images/` (`hero-cartridge.svg`, `card-<page>.svg`).
 
 ## Calendar

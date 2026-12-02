@@ -46,6 +46,7 @@ systems/gamebuilder:dev
 systems/auto-generator
 systems/auto-generator-ui
 systems/scraper
+systems/micropure
 systems/srfsc
 systems/student-management-groups
 systems/test-project

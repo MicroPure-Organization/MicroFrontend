@@ -1,0 +1,29 @@
+# Home hub cards (/), read by _projects/systems/micropure/index.md.
+# page: the section's path under micropure_navigation.root, and the picture images/card-<page>.svg.
+# Keep each description to one short sentence and each status to a few words with no figures:
+# the home page must fit one screen.
+cards:
+  - page: technology
+    title: Technology
+    description: Fluid flow and electric fields pull DNA out of a sample.
+    status: Beadless · gel-free
+  - page: research
+    title: Research
+    description: The peer-reviewed experiments behind EHP, summarized in plain language.
+    status: Read the papers
+  - page: calendar
+    title: Calendar
+    description: Funding awards, company news, press, and upcoming events.
+    status: See what's new
+  - page: about
+    title: About MicroPure
+    description: From a University of Florida discovery to a growing company.
+    status: Our story
+  - page: team
+    title: Team
+    description: Founders and advisors from Illumina, the Broad Institute, and more.
+    status: Meet the people
+  - page: partner
+    title: Partner with us
+    description: Research collaborations, pilot projects, and funding partnerships.
+    status: Start a conversation

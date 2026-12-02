@@ -1,0 +1,17 @@
+// =============================================================================
+// Theme bridge: MicroPure brand panels under a saved site theme (Settings → Preferences).
+//
+// Everything else on the MicroPure pages is OCS grammar on the preference tokens, so it follows
+// a saved theme by itself. The one exception is the deep-blue brand panels (home hero, page
+// banners, hub cards; see _tokens.scss): they are fixed artwork. When a theme is saved,
+// assets/js/user-preferences.js forces every heading, paragraph, span and div to the theme's
+// text color with !important, which could put dark text on the blue; this keeps it white, with
+// the gold highlights. Imported at the top level by main.scss (selectors start at html).
+// =============================================================================
+html.user-theme-active .mp-app {
+  .mp-banner, .mp-hero, .mp-hub--three .ocs__hub-card {
+    &, h1, h2, h3, p, span, div, a, li { color: #fff !important; }
+    .ocs__badge, .ocs__stat-value, h1 em, .ocs__text a { color: $mp-panel-gold !important; }
+    .ocs__status-pill { color: $mp-panel-ink !important; }
+  }
+}

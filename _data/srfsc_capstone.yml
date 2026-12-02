@@ -1,4 +1,5 @@
-# Config for the SRFSC capstone page (/capstone/srfsc/).
+# Config for the SRFSC capstone page (/capstone/srfsc/). The SRFSC redesign app itself was replaced by the
+# MicroPure redesign (_projects/systems/micropure); this page stays as the record of that work.
 # Read by _includes/srfsc-capstone.html. Edit here to change any text, link, or game round;
 # the include only arranges these values with shared ocs__ grammar.
 Title: "SRFSC Website Redesign"
@@ -14,7 +15,6 @@ Nav:
   - { label: "Redesign", href: "#redesign" }
   - { label: "Yard Walk game", href: "#game" }
   - { label: "Visitor flow", href: "#flow" }
-  - { label: "Live redesign", href: "/" }
   - { label: "Original site", href: "https://www.srfsc.org/" }
 
 Stats:
@@ -24,10 +24,10 @@ Stats:
 
 # Redesign findings. tone: accent highlights the cell; link is optional.
 Strengths:
-  - { title: "Clear Mission Messaging", text: "Visitors should understand the wildfire risk and the council's role before exploring the rest of the page.", tone: accent, link: { label: "View example", href: "/capstone/srfsc/app/#mission" } }
-  - { title: "Volunteer Path", text: "Action buttons are easy to find and connect users directly to volunteering and donations.", link: { label: "Join us", href: "/capstone/srfsc/app/#actions" } }
-  - { title: "Community Trust", text: "Local context, impact stories, and partner credibility make the council feel more established and reliable.", tone: accent, link: { label: "Updates", href: "/capstone/srfsc/app/#updates" } }
-  - { title: "Program Clarity", text: "Grouping fuel reduction, home hardening, and education into clear sections reduces friction and confusion.", link: { label: "Program view", href: "/capstone/srfsc/app/about/#programs" } }
+  - { title: "Clear Mission Messaging", text: "Visitors should understand the wildfire risk and the council's role before exploring the rest of the page.", tone: accent }
+  - { title: "Volunteer Path", text: "Action buttons are easy to find and connect users directly to volunteering and donations." }
+  - { title: "Community Trust", text: "Local context, impact stories, and partner credibility make the council feel more established and reliable.", tone: accent }
+  - { title: "Program Clarity", text: "Grouping fuel reduction, home hardening, and education into clear sections reduces friction and confusion." }
 
 Opportunities:
   - { title: "Priority First", text: "Lead with wildfire preparedness, hazard reduction, and neighborhood action.", tone: accent }
@@ -71,5 +71,4 @@ Game:
     - { min: 60, label: "Getting there", tone: "warn", text: "Most hazards are handled. Review the Zone 0 tips, then try again." }
     - { min: 0, label: "High risk", tone: "bad", text: "Join a Clearing Day to learn these fixes with a volunteer." }
   Actions:
-    - { label: "Try the full checklist", href: "/capstone/srfsc/app/prepare/" }
-    - { label: "Join a Clearing Day", href: "/capstone/srfsc/app/events/" }
+    - { label: "Visit the council's site", href: "https://www.srfsc.org/" }

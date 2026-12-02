@@ -61,21 +61,7 @@ Technology:
     - { label: "MicroPure technology", href: "https://micropuregenomics.com/#technology" }
     - { label: "SBIR research challenge", href: "https://www.sbir.gov/awards/201649" }
 
-# People, summarized from the site's Team view. link is each person's LinkedIn.
-Founders:
-  - { name: "Ryan J. Montes, Ph.D.", role: "CEO & Co-Founder", text: "Invented MicroPure's EHP-based approach to sample preparation and leads the company's vision and commercialization.", link: "https://www.linkedin.com/in/ryanjmontes27/" }
-  - { name: "Jason E. Butler, Ph.D.", role: "CTO & Co-Founder", text: "Professor of chemical engineering at the University of Florida who discovered EHP and has researched it for over 25 years.", link: "https://www.linkedin.com/in/jason-e-butler-b5707b236/" }
-Leadership:
-  - { name: "Mike Nguyen", role: "Head of Engineering", text: "25+ years building genomic instruments and microfluidics, including at Illumina and Omniome (now PacBio).", link: "https://www.linkedin.com/in/mike-nguyen-1762283/" }
-  - { name: "Swati Ranade, Ph.D.", role: "Head of Science", text: "20+ years developing and commercializing genomics technologies such as NGS, single-cell, and spatial tools.", link: "https://www.linkedin.com/in/swati-ranade-ph-d-pmp-8b77821/" }
-  - { name: "John Powers", role: "CRO / COO", text: "Executive who has built global sales teams, scaled technology companies, and led acquisitions.", link: "https://www.linkedin.com/in/johnppowers1/" }
-Advisors:
-  - { name: "Mike Salter", text: "30+ years taking healthcare and diagnostic technologies through development, manufacturing, and launch.", link: "https://www.linkedin.com/in/mike-salter-8577495/" }
-  - { name: "Adam Lowe", text: "25+ years in life sciences commercialization; led NGS product management at Illumina and was CCO at Miroculus.", link: "https://www.linkedin.com/in/adam-lowe-4089942/" }
-  - { name: "Gene Dantsker, Ph.D.", text: "Entrepreneur and inventor with 95+ patents in microfluidics and medical devices.", link: "https://www.linkedin.com/in/gene-dantsker-34958/" }
-  - { name: "Aziz Al'Khafaji, Ph.D.", text: "Leads genomic methods development at the Broad Institute.", link: "https://www.linkedin.com/in/aziz-al-khafaji-9aba4765/" }
-  - { name: "Robert Fulton", text: "30+ years advancing DNA sequencing at WashU's McDonnell Genome Institute.", link: "https://www.linkedin.com/in/bob-fulton-3411b75/" }
-  - { name: "Wayne Woodard", text: "Founder and former CEO of Argonaut Manufacturing Services; 30+ years in life sciences operations.", link: "https://www.linkedin.com/in/wayne-woodard-0071555/" }
+# People (founders, leadership, advisors) live in _data/micropure/team.yml, shared with the redesign's Team page.
 
 # Top navigation. "href" starting with "#" stays on this page; "/" links are site-relative; others open in a new tab.
 Nav:
@@ -86,6 +72,7 @@ Nav:
   - { label: "Findings", href: "#redesign" }
   - { label: "Visitor flow", href: "#flow" }
   - { label: "Kanban board", href: "#kanban" }
+  - { label: "Live redesign", href: "/" }
   - { label: "Original site", href: "https://micropuregenomics.com/" }
 
 Stats:

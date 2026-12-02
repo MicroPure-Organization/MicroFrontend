@@ -1,0 +1,12 @@
+<!--
+  Page banner for MicroPure sub-pages: OCS grammar (ocs__badge, h1, ocs__lead) on a brand panel.
+  Params: panel (technology|research|calendar|about|team|partner|account), eyebrow, title, lead.
+  `panel` picks a .mp-banner--<panel> artwork (sass/_tokens.scss) so pages stay free of inline styles.
+-->
+<header class="mp-banner mp-banner--{{ include.panel }}">
+  <div>
+    {% if include.eyebrow %}<p class="ocs__badge">{{ include.eyebrow }}</p>{% endif %}
+    <h1>{{ include.title }}</h1>
+    {% if include.lead %}<p class="ocs__lead">{{ include.lead }}</p>{% endif %}
+  </div>
+</header>

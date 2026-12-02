@@ -1,0 +1,205 @@
+// Page chrome the grammar has no element for yet: the optional nav bar (placement: top or
+// sidebar), the "On this page" section sidebar, and the brand page banner.
+// Links inside both navs are OCS grammar (ocs__links of ocs__btn small pill; current adds accent fill).
+
+// ---------- Nav bar (micropure_navigation.placement: top | sidebar) ----------
+.mp-nav {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.55rem 0.75rem 0.55rem 1rem;
+  margin: 0 0 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 1rem;
+  background: var(--panel);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--pref-text-color) 8%, transparent);
+}
+.mp-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--pref-text-color);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mp-nav__name {
+  display: flex;
+  flex-direction: column;
+  color: color-mix(in srgb, var(--pref-accent-color) 75%, var(--pref-text-color));
+  font-family: $mp-font-head;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.mp-nav__tagline {
+  color: var(--pref-accent-color);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  @media (max-width: 420px) { display: none; }
+}
+.mp-nav__menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+.mp-nav__links { gap: 0.35rem; }
+.mp-nav__actions { gap: 0.5rem; flex-wrap: nowrap; }
+.mp-nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--pref-text-color);
+  font-weight: 600;
+  cursor: pointer;
+}
+.mp-nav__toggle-bars,
+.mp-nav__toggle-bars::before,
+.mp-nav__toggle-bars::after {
+  display: block;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.mp-nav__toggle-bars { position: relative; }
+.mp-nav__toggle-bars::before, .mp-nav__toggle-bars::after { content: ""; position: absolute; left: 0; }
+.mp-nav__toggle-bars::before { top: -5px; }
+.mp-nav__toggle-bars::after { top: 5px; }
+.mp-nav.is-open .mp-nav__toggle-bars { background: transparent; }
+.mp-nav.is-open .mp-nav__toggle-bars::before { transform: translateY(5px) rotate(45deg); }
+.mp-nav.is-open .mp-nav__toggle-bars::after { transform: translateY(-5px) rotate(-45deg); }
+
+@media (min-width: 1001px) {
+  .mp-nav__toggle { display: none; }
+}
+// Tablet/phone: the menu folds behind the toggle once JavaScript is running.
+@media (max-width: 1000px) {
+  .mp-nav { top: 0; }
+  .mp-nav__menu { flex-basis: 100%; flex-direction: column; align-items: stretch; }
+  .mp-nav__links { flex-direction: column; align-items: stretch; .ocs__btn { justify-content: flex-start; min-height: 44px; } }
+  .mp-nav__actions { justify-content: space-between; border-top: 1px solid var(--ui-border); padding-top: 0.75rem; }
+  .mp-nav--js .mp-nav__menu { display: none; }
+  .mp-nav--js.is-open .mp-nav__menu { display: flex; padding-bottom: 0.4rem; }
+}
+
+// Sidebar placement, desktop only: the nav spans every row so it stays sticky beside the page.
+@media (min-width: 1001px) {
+  &:has(> .mp-nav--sidebar) {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: 1.75rem;
+    align-items: start;
+
+    > * { grid-column: 2; margin-top: 0; }
+  }
+
+  .mp-nav--sidebar {
+    grid-column: 1;
+    grid-row: 1 / span 200; // more rows than any MicroPure page has sections
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    padding: 1rem 0.75rem;
+
+    .mp-nav__menu { flex-direction: column; align-items: stretch; gap: 1rem; }
+    .mp-nav__links { flex-direction: column; flex-wrap: nowrap; align-items: stretch; .ocs__btn { justify-content: flex-start; } }
+    .mp-nav__actions { flex-direction: column; align-items: stretch; border-top: 1px solid var(--ui-border); padding-top: 0.75rem; }
+    .mp-sections { position: static; max-height: none; overflow: visible; border-top: 1px solid var(--ui-border); padding-top: 0.75rem; }
+  }
+}
+
+// ---------- "On this page" section sidebar (filled by mpSections.js) ----------
+.mp-sections__links { gap: 0.35rem; }
+
+// Desktop: a narrow sticky column left of the content. The banner keeps the full width.
+@media (min-width: 1001px) {
+  &:has(> .mp-sections:not([hidden])):not(:has(> .mp-nav--sidebar)) {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: start;
+
+    // Rows are pinned because the sidebar comes before the banner in the page.
+    > * { grid-column: 2; }
+    > .mp-banner, > .mp-hero { grid-column: 1 / -1; grid-row: 1; }
+    > .mp-sections { grid-column: 1; grid-row: 2 / span 50; } // more rows than any page has blocks
+
+    // With the nav bar (placement: top) everything moves down one row.
+    &:has(> .mp-nav) {
+      > .mp-nav { grid-column: 1 / -1; grid-row: 1; }
+      > .mp-banner, > .mp-hero { grid-row: 2; }
+      > .mp-sections { grid-row: 3 / span 50; top: 5.5rem; max-height: calc(100vh - 7rem); }
+    }
+  }
+
+  .mp-sections {
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+  }
+  .mp-sections__links {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    .ocs__btn { justify-content: flex-start; text-align: left; white-space: normal; height: auto; }
+  }
+}
+
+// Tablet/phone: one row of pills under the banner that scrolls sideways.
+@media (max-width: 1000px) {
+  .mp-sections { margin: 0 0 1rem; }
+  .mp-sections .ocs__section-title { display: none; }
+  .mp-sections__links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    .ocs__btn { flex-shrink: 0; white-space: nowrap; }
+  }
+}
+
+// ---------- Page banner: a brand panel holding ocs__badge, h1, and ocs__lead ----------
+.mp-banner {
+  display: flex;
+  align-items: flex-end;
+  min-height: 190px;
+  margin-bottom: 1.5rem;
+  padding: 1.75rem 2rem;
+  border-radius: 1rem;
+
+  @each $name, $panel in $mp-panels {
+    &--#{$name} { @include mp-panel($name); }
+  }
+  @media (max-width: 600px) { padding: 1.25rem; min-height: 170px; }
+
+  h1 { margin: 0; color: #fff; font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 800; line-height: 1.1; }
+  .ocs__lead { margin: 0.6rem 0 0; color: rgba(255, 255, 255, 0.88); }
+}
+
+// OCS badges and leads on a brand panel: gold badge, white text (the panel is fixed artwork).
+.mp-banner .ocs__badge,
+.mp-hero .ocs__badge {
+  border-color: rgba($mp-panel-gold, 0.7);
+  background: rgba($mp-panel-gold, 0.12);
+  color: $mp-panel-gold;
+}

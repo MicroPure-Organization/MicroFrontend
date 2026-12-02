@@ -1,116 +1,138 @@
 // ===========================
-// MicroPure home hub (/)
+// MicroPure Genomics redesign
 // ===========================
-// Imported globally through _sass/projects/_all.scss, so every rule is scoped under .micropure-home.
-// The page is built from shared ocs__ grammar; these rules only tighten spacing and arrange it
-// so the hero and all six hub cards fit on one laptop screen (minimal scrolling).
+// Pages are built from OCS grammar (ocs__container, ocs__card, ocs__grid, ocs__hub-card,
+// ocs__calendar, ocs__event-list, ocs__table, ocs__btn ...). This file only:
+//   1. sets the OCS preference tokens to the MicroPure brand (_tokens.scss),
+//   2. styles the site top bar to match the company site,
+//   3. adds what the grammar cannot express yet: the page/sidebar layout, the deep-blue brand
+//      panels, the 7-day month grid, and form field layout.
+// Imported globally through _sass/projects/_all.scss, so every rule is scoped to MicroPure pages.
 
-$micropure-home-gap: 1rem;
-$micropure-home-stack: 900px;   // below this, hero columns stack
-$micropure-home-phone: 600px;   // below this, hub cards go single-column
+@import "tokens";
 
-.micropure-home {
-  display: flex;
-  flex-direction: column;
-  gap: $micropure-home-gap * 1.25;
-  padding-top: 0.5rem;
-
-  // Hero: message on the left, proof (stats + vision) on the right.
-  &__hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: $micropure-home-gap * 1.5;
-    align-items: center;
-  }
-
-  &__message .ocs__badge {
-    margin-bottom: 0.75rem;
-  }
-
-  // Outrank the post layout's h1 scale so the mission stays a two-line headline.
-  h1.micropure-home__title {
-    margin: 0 0 0.6rem;
-    color: var(--pref-text-color);
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
-
-  &__lead {
-    margin: 0 0 1rem;
-    color: var(--text-muted);
-  }
-
-  &__proof .ocs__callout {
-    margin-top: 0.75rem;
-  }
-
-  // Stats sit in one row beside the message instead of the toolkit's auto-fit wrap.
-  &__stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 0;
-
-    .ocs__stat {
-      padding: 0.75rem 0.5rem;
-    }
-
-    .ocs__stat-value {
-      font-size: 1.45rem;
-    }
-
-    .ocs__stat-label {
-      font-size: 0.62rem;
-    }
-  }
-
-  // Hub: three compact columns so all six cards share two rows.
-  &__hub {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: $micropure-home-gap;
-    margin-top: 0;
-  }
-
-  &__card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 1rem 1.15rem;
-
-    > .ocs__hub-card-title {
-      margin: 0;
-      font-size: 1.05rem;
-    }
-
-    p {
-      flex: 1 1 auto;
-      font-size: 0.85rem;
-      line-height: 1.45;
-    }
-
-    .ocs__nav-card-kicker {
-      color: var(--text-muted);
-    }
-  }
-
-  // The toolkit CTA floats right inside nav cards; here it is the card's bottom line.
-  &__status {
-    margin: 0.4rem 0 0;
-  }
-
-  @media (max-width: $micropure-home-stack) {
-    &__hero {
-      grid-template-columns: 1fr;
-    }
-
-    &__hub {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: $micropure-home-phone) {
-    &__hub {
-      grid-template-columns: 1fr;
-    }
+// ---------- 1. Brand tokens ----------
+html:not(.user-theme-active) body:has(.mp-app) {
+  @each $name, $value in $mp-brand-tokens {
+    #{$name}: #{$value};
   }
 }
+body:has(.mp-app) {
+  background: var(--pref-bg-color);
+}
+// Section sidebar links glide to their section, unless the visitor asked for reduced motion.
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.mp-sections:not([hidden])) {
+    scroll-behavior: smooth;
+  }
+}
+
+// ---------- 2. Site top bar (themes/minima/header.html) ----------
+// The company site's look: a plain bar on the panel color, text-colored links, and an
+// outlined Login button. All from tokens, so a saved theme recolors it too.
+body:has(.mp-app) .site-header {
+  background: var(--panel);
+  border-top: 0;
+  border-bottom: 1px solid var(--ui-border);
+
+  .site-nav .page-link {
+    color: var(--pref-text-color);
+    font-family: var(--pref-font-family);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    &:hover, &:focus-visible { color: var(--pref-accent-color); }
+    &[aria-current="page"] { color: var(--pref-accent-color); box-shadow: inset 0 -2px 0 var(--pref-accent-color); }
+  }
+  #loginArea {
+    padding: 0.4rem 1rem;
+    border: 1.5px solid var(--pref-text-color);
+    border-radius: 6px;
+    &:hover, &:focus-visible { background: var(--pref-text-color); color: var(--panel); }
+  }
+  .site-nav .menu-icon svg path { fill: var(--pref-text-color); }
+  @media (max-width: 600px) {
+    .site-nav { background: var(--panel); border-color: var(--ui-border); }
+  }
+}
+
+// Logo slot when micropure_navigation.logo is empty: µ in an accent square, then MICROPURE / GENOMICS.
+// line-height: the OCS .site-title sets 54px, which would spread the two lines apart.
+.site-title .mp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  vertical-align: middle;
+  font-family: $mp-font-head;
+  line-height: 1;
+}
+.mp-brand__mark,
+.mp-nav__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 8px;
+  background: linear-gradient(140deg, var(--pref-accent-color), color-mix(in srgb, var(--pref-accent-color) 70%, var(--pref-text-color)));
+  color: var(--panel);
+  font-family: $mp-font-head;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.mp-brand__text { display: flex; flex-direction: column; gap: 0.1rem; }
+.mp-brand__name {
+  color: color-mix(in srgb, var(--pref-accent-color) 75%, var(--pref-text-color));
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.mp-brand__tagline {
+  color: var(--pref-accent-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  @media (max-width: 420px) { display: none; }
+}
+
+// Signed-in account link (mpNav.js): the member's initial in an accent circle, then the name.
+.mp-account--signed-in { display: inline-flex; align-items: center; gap: 0.45rem; max-width: 16rem; }
+.mp-account__avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--pref-accent-color);
+  color: var(--panel);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.mp-account__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+// micropure_navigation.replace_site_header: the MicroPure bar is the page's only top bar.
+body:has(.mp-nav--replaces-header) .site-header {
+  display: none;
+}
+
+// ---------- 3. What the grammar cannot express yet ----------
+// .mp-app is the scoped root class the README asks project pages to keep, on an ocs__container.
+.ocs__container.mp-app {
+  max-width: 1200px;
+  padding-top: 1.25rem;
+
+  @import "base";
+  @import "chrome";
+  @import "home";
+  @import "calendar";
+  @import "forms";
+  @import "preferences";
+}
+
+// Saved site theme: the deep-blue brand panels keep white text. See _theme-bridge.scss.
+@import "theme-bridge";

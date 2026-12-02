@@ -13,11 +13,10 @@ if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
 
 }
 
-// SRFSC accounts live in SRFSC-Backend, which has routes absent from the shared OCS service.
-// A production origin must be configured explicitly; never send member credentials to a fallback.
-export const srfscAccountURI = ['localhost', '127.0.0.1'].includes(location.hostname)
-    ? `http://${location.hostname}:8587`
-    : {{ site.srfsc_account_api_url | default: '' | jsonify }};
+// MicroPure member accounts need their own backend (none is deployed yet). Only the origin set
+// in _config.yml (micropure_account_api_url) is ever used, on every host, so member credentials
+// never go to a fallback server. Empty means accounts are switched off.
+export const micropureAccountURI = {{ site.micropure_account_api_url | default: '' | jsonify }};
 
 export var javaURI;
 // 127.0.0.1:8585 does not work for some machines

@@ -1,0 +1,47 @@
+// MicroPure Genomics brand, expressed through the OCS preference tokens.
+//
+// OCS grammar colors every element with --pref-* / --panel / --ui-* / --text-muted
+// (see _sass/open-coding/README.md, "Color and preferences"). The redesign does not restyle
+// those elements; it sets these tokens to the company palette (micropuregenomics.com: ink,
+// blue, line, paper) on MicroPure pages, so every ocs__ element shows the brand. A visitor's
+// saved theme (html.user-theme-active) still wins, because these defaults are skipped then.
+// These hex values are the one place the brand palette is written down.
+$mp-brand-tokens: (
+  "--pref-bg-color": #f4f7f8,
+  "--pref-text-color": #0c2435,
+  "--pref-accent-color": #385ad8,
+  "--pref-font-family": ("DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif),
+  "--text-muted": #50636e,
+  "--panel": #ffffff,
+  "--ui-bg": #eaf0f3,
+  "--ui-border": #dce4e9,
+);
+
+// Headings use the company's display font; body text follows --pref-font-family.
+$mp-font-head: Manrope, "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+// Documented exception to token-only color (README: "isolated to a custom visualization"):
+// the deep-blue brand panels behind the home hero, page banners, and hub cards, like the hero on
+// the company site. They are fixed artwork, so their text is always white and their highlight gold,
+// whatever theme the visitor picks. Nothing else in the redesign uses literal colors.
+$mp-panel-gold: #f4db75;
+$mp-panel-ink: #0c2435; // text on the gold highlight
+$mp-panels: (
+  "home": (135deg, #243fa3, #0b1a4d),
+  "technology": (160deg, #1d3a8f, #08142f),
+  "research": (120deg, #12305e, #0c2435),
+  "calendar": (140deg, #385ad8, #13246b),
+  "about": (110deg, #1b2f73, #071425),
+  "team": (150deg, #213b96, #0d1d47),
+  "partner": (130deg, #2a4bc0, #0c2435),
+  "account": (145deg, #1a2f6e, #0a1a33),
+);
+
+@mixin mp-panel($name) {
+  $panel: map-get($mp-panels, $name);
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    radial-gradient(circle at 85% 15%, rgba($mp-panel-gold, 0.16), transparent 45%),
+    linear-gradient(nth($panel, 1), nth($panel, 2), nth($panel, 3));
+  color: #fff;
+}

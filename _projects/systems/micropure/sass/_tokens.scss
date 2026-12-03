@@ -28,6 +28,9 @@ $mp-header-tokens: (
 );
 
 // Headings use the company's display font; body text follows --pref-font-family.
+// Error text (head-tracking status); the brand has no red of its own.
+$mp-error: #f87171;
+
 $mp-font-head: Manrope, "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
 // Documented exception to token-only color (README: "isolated to a custom visualization"):

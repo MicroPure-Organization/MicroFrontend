@@ -82,43 +82,14 @@ export function initPreferencesLayout() {
             `Contrast ratio ${ratio.toFixed(2)} to 1. ${passed ? 'Passes' : 'Below'} the recommended 4.5 to 1 text contrast.`);
     }
 
-    // The site theme sets text colors with !important, so the preview has to as well,
-    // or it shows the saved theme instead of the one in the form.
-    const paint = (element, property, value) => {
-        if (element) element.style.setProperty(property, value, 'important');
-    };
+    // The script sets only CSS variables on the preview; sass/_preferences.scss paints it with them
+    // (with !important, since the site theme sets colors that way too).
     const readableOn = (color) => (contrastRatio(color, '#ffffff') >= 4.5 ? '#ffffff' : '#111111');
 
     function updatePreview() {
         const prefs = readPrefs();
         if (!preview) return;
 
-        paint(preview, 'background-color', prefs.bg);
-        paint(preview, 'color', prefs.text);
-        paint(preview, 'font-family', prefs.font);
-        paint(preview, 'font-size', `${prefs.size}px`);
-
-        const body = $('.ocs__prefs-preview-body');
-        paint(body, 'background-color', prefs.bg);
-        paint(body, 'color', prefs.text);
-
-        body?.querySelectorAll('h4, p').forEach((element) => {
-            paint(element, 'color', prefs.text);
-            paint(element, 'font-family', prefs.font);
-        });
-
-        paint($('.ocs__prefs-preview-bar'), 'background-color', prefs.accent);
-
-        const selection = $('[data-preview="selection"]');
-        paint(selection, 'background-color', prefs.selectionColor);
-        paint(selection, 'color', readableOn(prefs.selectionColor));
-
-        const link = $('[data-preview="link"]');
-        paint(link, 'color', prefs.accent);
-        paint(link, 'text-decoration', 'underline');
-
-        const primaryButton = $('[data-preview="button"]');
-        const secondaryButton = $('[data-preview="ghost"]');
         const radius = {
             default: '12px',   // ocs__btn's own medium shape
             'rounded-all': '0.375rem',
@@ -126,17 +97,17 @@ export function initPreferencesLayout() {
             pill: '9999px'
         }[prefs.buttonStyle] ?? '12px';
 
-        [primaryButton, secondaryButton].forEach((button) => {
-            paint(button, 'border-radius', radius);
-            paint(button, 'font-family', prefs.font);
-        });
-
-        paint(primaryButton, 'background-color', prefs.accent);
-        paint(primaryButton, 'color', readableOn(prefs.accent));
-
-        paint(secondaryButton, 'background-color', 'transparent');
-        paint(secondaryButton, 'color', prefs.text);
-        paint(secondaryButton, 'border', `1px solid ${prefs.accent}`);
+        Object.entries({
+            '--pv-bg': prefs.bg,
+            '--pv-text': prefs.text,
+            '--pv-font': prefs.font,
+            '--pv-size': `${prefs.size}px`,
+            '--pv-accent': prefs.accent,
+            '--pv-accent-text': readableOn(prefs.accent),
+            '--pv-selection': prefs.selectionColor,
+            '--pv-selection-text': readableOn(prefs.selectionColor),
+            '--pv-radius': radius
+        }).forEach(([name, value]) => preview.style.setProperty(name, value));
 
         updateCheck(textCheck, contrastRatio(prefs.bg, prefs.text));
         updateCheck(accentCheck, contrastRatio(prefs.bg, prefs.accent));

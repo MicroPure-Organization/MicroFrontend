@@ -119,5 +119,31 @@ body:has(.mp-nav--replaces-header) .site-header {
 // The home page keeps to one screen, so it starts closer to the top bar.
 .ocs__container.mp-app.mp-home { padding-top: 0.75rem; }
 
+// Head-tracking pieces preferences.js adds straight to <body> (outside .mp-app).
+// The cursor follows the --cursor-x / --cursor-y variables the script sets.
+body:has(.mp-app) #head-tracking-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--pref-accent-color);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pref-accent-color) 15%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pref-accent-color) 50%, transparent);
+  pointer-events: none;
+  transform: translate(calc(var(--cursor-x, 0px) - 9px), calc(var(--cursor-y, 0px) - 9px));
+  &[hidden] { display: none; }
+}
+body:has(.mp-app) .mp-offscreen-video {
+  position: fixed;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 // Saved site theme: the deep-blue brand panels keep white text. See _theme-bridge.scss.
 @import "theme-bridge";

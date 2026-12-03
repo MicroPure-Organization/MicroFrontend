@@ -157,6 +157,15 @@ class MicropureNavigationTest
       assert_includes html, '<div class="ocs__container mp-app'
       assert_includes html, 'class="ocs__card'
     end
+    # Scripts hand Sass values only through CSS variables (style.setProperty('--name', ...)).
+    # The one exception clears the top offset Google Translate's banner leaves on <body>.
+    Dir.glob(File.join(project, 'js/*.js')).each do |path|
+      File.readlines(path).each_with_index do |line, index|
+        next if line.include?("document.body.style.top = ''")
+        bad = line.match?(/style=|cssText/) || (line.include?('.style.') && !line.match?(/\.style\.setProperty\((name|'--)/))
+        raise "#{File.basename(path)}:#{index + 1} styles an element from script; put the rule in sass/" if bad
+      end
+    end
     brand_panel_files = %w[_tokens.scss _home.scss _chrome.scss _theme-bridge.scss]
     Dir.glob(File.join(project, 'sass/*.scss')).each do |path|
       next if brand_panel_files.include?(File.basename(path))

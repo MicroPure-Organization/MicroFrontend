@@ -370,7 +370,7 @@ export class ThemeRenderer {
             if (container.dataset.mode === 'fill') { container.appendChild(ThemeRenderer.swatch(name, p)); return; }
             const btn = document.createElement('button');
             btn.className = 'px-3 py-2 rounded bg-neutral-700 hover:bg-neutral-600 text-white text-sm flex items-center gap-2';
-            btn.innerHTML = `<span class="w-3 h-3 rounded-full" style="background:${p.accent}"></span> ${name}`;
+            btn.append(ThemeRenderer.dot(p.accent), ` ${name}`);
             btn.addEventListener('click', async () => {
                 const currentLang = document.getElementById('pref-language')?.value || PreferencesStore.cachedPrefs?.language || '';
                 const currentTTS = {
@@ -416,10 +416,7 @@ export class ThemeRenderer {
             const btn = document.createElement('button');
             btn.className = 'flex-1 px-3 py-2 rounded bg-neutral-700 hover:bg-neutral-600 text-white text-sm text-left flex items-center gap-2';
             // Names can come from an AI theme, so they go in as text, never HTML.
-            const dot = document.createElement('span');
-            dot.className = 'w-3 h-3 rounded-full';
-            dot.style.background = theme.accent || '#3b82f6';
-            btn.append(dot, [theme.decor?.[0], name].filter(Boolean).join(' '));
+            btn.append(ThemeRenderer.dot(theme.accent), [theme.decor?.[0], name].filter(Boolean).join(' '));
             btn.addEventListener('click', async () => {
                 const currentLang = document.getElementById('pref-language')?.value || PreferencesStore.cachedPrefs?.language || '';
                 const currentTTS = {
@@ -471,6 +468,19 @@ export class ThemeRenderer {
         document.dispatchEvent(new CustomEvent('prefs:filled', { detail: { name } }));
     }
 
+    /** Script sets only CSS variables; sass/_preferences.scss does the styling. */
+    static setVars(element, vars) {
+        Object.entries(vars).forEach(([name, value]) => { if (value) element.style.setProperty(name, value); });
+    }
+
+    /** A small round dot in a theme's accent color (list mode) */
+    static dot(accent) {
+        const dot = document.createElement('span');
+        dot.className = 'ocs__prefs-dot';
+        ThemeRenderer.setVars(dot, { '--swatch-accent': accent });
+        return dot;
+    }
+
     /** Fill-mode preset card: a sample in the theme's colors, then its name */
     static swatch(name, theme) {
         const btn = document.createElement('button');
@@ -480,12 +490,12 @@ export class ThemeRenderer {
         btn.setAttribute('aria-pressed', 'false');
         const sample = document.createElement('span');
         sample.className = 'ocs__prefs-swatch-sample';
-        sample.style.setProperty('background-color', theme.bg, 'important');
-        sample.style.setProperty('color', theme.text, 'important');
-        sample.style.setProperty('font-family', theme.font, 'important');
+        ThemeRenderer.setVars(btn, {
+            '--swatch-bg': theme.bg, '--swatch-text': theme.text,
+            '--swatch-font': theme.font, '--swatch-accent': theme.accent
+        });
         const bar = document.createElement('span');
         bar.className = 'ocs__prefs-swatch-bar';
-        bar.style.setProperty('background-color', theme.accent, 'important');
         sample.append('Aa', bar);
         const label = document.createElement('span');
         label.className = 'ocs__prefs-swatch-name';
@@ -501,7 +511,7 @@ export class ThemeRenderer {
         row.className = 'ocs__prefs-mine-row';
         const dot = document.createElement('span');
         dot.className = 'ocs__prefs-mine-dot';
-        dot.style.setProperty('background', `linear-gradient(135deg, ${theme.bg} 60%, ${theme.accent || '#3b82f6'} 60%)`, 'important');
+        ThemeRenderer.setVars(dot, { '--swatch-bg': theme.bg, '--swatch-accent': theme.accent });
         const label = document.createElement('span');
         label.className = 'ocs__prefs-grow';
         label.textContent = [theme.decor?.[0], name].filter(Boolean).join(' ');
@@ -681,7 +691,7 @@ export class NodCursorCalibrationManager {
     static setStatus(message, isError = false) {
         if (!NodCursorCalibrationManager.refs.status) return;
         NodCursorCalibrationManager.refs.status.textContent = message;
-        NodCursorCalibrationManager.refs.status.style.color = isError ? '#f87171' : '';
+        NodCursorCalibrationManager.refs.status.dataset.state = isError ? 'error' : '';
     }
 
     /** Executes the static loadLocal() { functionality for this class. */
@@ -1033,7 +1043,7 @@ export class NodCursorController {
     static _setStatus(message, isError = false) {
         if (!NodCursorController.refs.status) return;
         NodCursorController.refs.status.textContent = message;
-        NodCursorController.refs.status.style.color = isError ? '#f87171' : '';
+        NodCursorController.refs.status.dataset.state = isError ? 'error' : '';
     }
 
     /** Executes the static _syncToggleVisual() { functionality for this class. */
@@ -1042,9 +1052,7 @@ export class NodCursorController {
         if (!toggleTrack || !toggleDot) return;
 
         const enabled = !!NodCursorController.state.enabled;
-        toggleTrack.classList.toggle('bg-cyan-500', enabled);
-        toggleTrack.classList.toggle('bg-neutral-600', !enabled);
-        toggleDot.style.transform = enabled ? 'translateX(20px)' : 'translateX(0px)';
+        toggleTrack.classList.toggle('is-on', enabled);
     }
 
     /** Executes the static _createCursor() { functionality for this class. */
@@ -1052,16 +1060,7 @@ export class NodCursorController {
         if (NodCursorController.cursorEl) return;
         const el = document.createElement('div');
         el.id = 'head-tracking-cursor';
-        el.style.position = 'fixed';
-        el.style.width = '18px';
-        el.style.height = '18px';
-        el.style.border = '2px solid #22d3ee';
-        el.style.borderRadius = '9999px';
-        el.style.background = 'rgba(34, 211, 238, 0.15)';
-        el.style.pointerEvents = 'none';
-        el.style.zIndex = '99999';
-        el.style.transform = 'translate(-9999px, -9999px)';
-        el.style.boxShadow = '0 0 12px rgba(34, 211, 238, 0.5)';
+        el.hidden = true; // styled in sass/main.scss (#head-tracking-cursor)
         document.body.appendChild(el);
         NodCursorController.cursorEl = el;
     }
@@ -1069,13 +1068,16 @@ export class NodCursorController {
     /** Executes the static _showCursor(x, y) { functionality for this class. */
     static _showCursor(x, y) {
         if (!NodCursorController.cursorEl) return;
-        NodCursorController.cursorEl.style.transform = `translate(${Math.round(x - 9)}px, ${Math.round(y - 9)}px)`;
+        const cursor = NodCursorController.cursorEl;
+        cursor.style.setProperty('--cursor-x', `${Math.round(x)}px`);
+        cursor.style.setProperty('--cursor-y', `${Math.round(y)}px`);
+        cursor.hidden = false;
     }
 
     /** Executes the static _hideCursor() { functionality for this class. */
     static _hideCursor() {
         if (!NodCursorController.cursorEl) return;
-        NodCursorController.cursorEl.style.transform = 'translate(-9999px, -9999px)';
+        NodCursorController.cursorEl.hidden = true;
     }
 
     /** Executes the static _eyeAspectRatio(landmarks, topIndex, bottomIndex, leftIndex, rightIndex) { functionality for this class. */
@@ -1212,12 +1214,7 @@ export class NodCursorController {
                 v.autoplay = true;
                 v.muted = true;
                 v.playsInline = true;
-                v.style.position = 'fixed';
-                v.style.width = '1px';
-                v.style.height = '1px';
-                v.style.opacity = '0';
-                v.style.pointerEvents = 'none';
-                v.style.left = '-9999px';
+                v.className = 'mp-offscreen-video'; // styled in sass/main.scss
                 document.body.appendChild(v);
                 NodCursorController.video = v;
             }

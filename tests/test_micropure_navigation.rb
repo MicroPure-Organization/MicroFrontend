@@ -121,7 +121,7 @@ class MicropureNavigationTest
        font-size-label pref-button-style pref-language pref-tts-voice pref-tts-rate pref-tts-pitch pref-tts-volume
        tts-rate-label tts-pitch-label tts-volume-label tts-test-btn tts-test-text save-preferences restore-styles
        preferences-status preset-themes custom-themes new-theme-name save-theme-btn
-       pref-head-tracking-enabled].each { |id| assert_includes panel, %(id="#{id}") }
+       pref-head-tracking-enabled pref-language-search].each { |id| assert_includes panel, %(id="#{id}") }
     refute_includes panel, 'id="ai-theme-form"'
     # The language menu is filled from the site engine's list: every Google Translate language.
     engine = File.read(File.join(@root, 'assets/js/user-preferences.js'))

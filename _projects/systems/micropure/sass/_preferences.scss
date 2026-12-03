@@ -300,6 +300,17 @@ html.user-theme-active & .ocs__prefs .ocs__prefs-swatch {
   h4 { font-size: 1.25em; font-weight: 700; }
   p { line-height: 1.6; }
 }
+// The preview's copy of the Display name field: drawn from the preview's own text color
+// (currentColor), so it follows whatever theme the form shows.
+.ocs__prefs-preview-body {
+  .mp-prefs-preview__label { margin: 0 0 -0.4rem; font-size: 0.85em; font-weight: 600; }
+  .mp-prefs-preview__field {
+    padding: 0.5rem 0.7rem;
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 8px;
+  }
+  .mp-prefs-preview__note { font-size: 0.85em; opacity: 0.85; }
+}
 .ocs__prefs .ocs__prefs-preview [data-preview="selection"] {
   padding: 0 2px;
   border-radius: 2px;

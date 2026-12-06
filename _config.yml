@@ -49,7 +49,9 @@ micropure_navigation:
   placement: header
   # Top-left logo in the site header: path to a logo image. Leave empty to show the
   # MicroPure text mark (µ + brand + tagline below) instead of the OCS logo.
-  logo: ""
+  # The company's own µPURE GENOMICS logo (supplied by MicroPure as LogoVG_darkerblue.svg), in white
+  # because the top bar is dark; the original blue copy is images/logo-blue.svg in the project.
+  logo: /images/projects/micropure/logo-white.svg
   # true: on MicroPure pages the nav bar (logo, links, Sign in, Contact) replaces the site
   # header entirely. Only used with placement: top.
   replace_site_header: false

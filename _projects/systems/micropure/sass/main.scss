@@ -38,6 +38,14 @@ html:not(.user-theme-active) body:has(.mp-app) .site-header {
   }
 }
 
+// The company logo (micropure_navigation.logo): a wide wordmark, so it is sized by height and keeps
+// its own proportions. Slightly taller than the OCS logo, since "GENOMICS" is small in it.
+.site-header #site-logo[src*="micropure"] {
+  width: auto;
+  height: 44px;
+  @media (max-width: 600px) { height: 36px; }
+}
+
 // Logo slot when micropure_navigation.logo is empty: µ in an accent square, then MICROPURE / GENOMICS.
 // line-height: the OCS .site-title sets 54px, which would spread the two lines apart.
 .site-title .mp-brand {

@@ -46,13 +46,25 @@ $mp-hub-picture: 72px;
   .ocs__btn.alert-yellow.fill { border-color: $mp-panel-gold; background: $mp-panel-gold; color: $mp-panel-ink; }
 }
 
-// Hero clip (ehp-demo.mp4) with a one-line link to the Technology page under it.
+// Hero clip (ehp-demo.mp4), blended into the panel: a soft dark glow behind it fades into
+// the blue, the clip's black background drops out (screen blend) so only the glowing DNA shows, and
+// its edges fade away. The DNA is dim in the raw clip, so it is brightened. Link to Technology under it.
 .mp-hero__media {
   margin: 0;
+  // The glow is the figure's own background, so the screen-blended clip mixes with it and the panel.
+  background: radial-gradient(closest-side, rgba($mp-panel-ink, 0.55), rgba($mp-panel-ink, 0.2) 65%, transparent) no-repeat;
+  background-size: 100% calc(100% - 1.5rem);
+
   figcaption { margin-top: 0.5rem; font-size: 0.85rem; text-align: center; }
   figcaption a { color: $mp-panel-gold; }
 }
-video.mp-hero__picture { border-radius: 0.75rem; object-fit: cover; background: $mp-panel-ink; }
+video.mp-hero__picture {
+  object-fit: cover;
+  mix-blend-mode: screen;
+  filter: brightness(3) contrast(1.3) saturate(1.4);
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
+}
 
 // Hero picture: scales with its column but never makes the hero taller than one screen allows.
 .mp-hero__picture {
@@ -116,4 +128,19 @@ video.mp-hero__picture { border-radius: 0.75rem; object-fit: cover; background: 
   transition: transform 0.2s ease;
 
   @media (max-width: 600px) { width: 56px; height: 56px; }
+}
+
+// Team card: the two founders' photos, overlapping, in the picture slot.
+.mp-hub-card__people {
+  position: relative;
+  img {
+    position: absolute;
+    width: 68%;
+    height: 68%;
+    border: 2px solid $mp-panel-gold;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  img:first-child { top: 0; left: 0; }
+  img:last-child { right: 0; bottom: 0; }
 }

@@ -46,7 +46,16 @@ author: Krish Kelageri, Jasan Boprai, Shourya Patel
   <nav class="ocs__hub-grid mp-hub--three" aria-label="Explore MicroPure">
     {%- for card in site.data.micropure.home.cards %}
     <a class="ocs__hub-card mp-hub-card--{{ card.page }}" href="{{ mp_root }}{{ card.page }}/">
+      {%- if card.page == "team" %}
+      <!-- The Team card shows the founders' faces instead of an icon. -->
+      <span class="mp-hub-card__picture mp-hub-card__people">
+        {%- for person in site.data.micropure.team.founders %}
+        <img src="{{ mp_images }}{{ person.photo }}" width="96" height="96" alt="">
+        {%- endfor %}
+      </span>
+      {%- else %}
       <img class="mp-hub-card__picture" src="{{ mp_images }}card-{{ card.page }}.svg" width="96" height="96" alt="">
+      {%- endif %}
       <span class="ocs__hub-card-title">{{ card.title | escape }}</span>
       <p>{{ card.description | escape }}</p>
       <span class="ocs__status-pill"{% if card.page == "calendar" %} id="mp-hub-latest"{% endif %}>{{ card.status | escape }}</span>

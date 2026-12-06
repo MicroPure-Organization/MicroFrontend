@@ -113,12 +113,16 @@
                             <h3 class="ocs__dashboard-card-title">Live preview</h3>
                             <div id="prefs-preview" class="ocs__prefs-preview">
                                 <div class="ocs__prefs-preview-bar"></div>
+                                <!-- MicroPure: a small copy of this Settings page instead of the OCS sample lesson.
+                                     preferences-layout.js paints the h4/p text and the data-preview pieces in the form's colors. -->
                                 <div class="ocs__prefs-preview-body">
-                                    <h4>Unit 3: Loops</h4>
-                                    <p>A <span data-preview="selection">for loop</span> repeats a block of code. See the <span data-preview="link">lesson notes</span> before the quiz.</p>
+                                    <h4>Settings</h4>
+                                    <p class="mp-prefs-preview__label">Display name</p>
+                                    <p class="mp-prefs-preview__field"><span data-preview="selection">Jordan Rivera</span></p>
+                                    <p class="mp-prefs-preview__note">Shown at the top right of every page. Change your <span data-preview="link">interests &amp; membership</span>.</p>
                                     <div class="ocs__prefs-preview-buttons">
-                                        <span data-preview="button">Run code</span>
-                                        <span data-preview="ghost">Next lesson</span>
+                                        <span data-preview="button">Save name</span>
+                                        <span data-preview="ghost">Sign out</span>
                                     </div>
                                 </div>
                             </div>
@@ -144,11 +148,17 @@
                         </div>
                         <div class="ocs__dashboard-column">
                             <div>
-                                <label class="ocs__label">Site Language</label>
+                                <label class="ocs__label" for="pref-language">Site Language</label>
                                 <select id="pref-language" class="ocs__input ocs__dashboard-full-width">
                                     <!-- The rest (every Google Translate language) is added by mpSettings.js from SitePreferences.LANGUAGES. -->
                                     <option value="">Default (English - No Translation)</option>
                                 </select>
+                            </div>
+                            <!-- MicroPure addition: narrows the menu above as you type (mpSettings.js). -->
+                            <div>
+                                <label class="ocs__label" for="pref-language-search">Search languages</label>
+                                <input type="search" id="pref-language-search" class="ocs__input ocs__dashboard-full-width" placeholder="Type a language, e.g. Tagalog or Swahili" autocomplete="off" aria-describedby="pref-language-search-count" />
+                                <p id="pref-language-search-count" class="ocs__text ocs__dashboard-fineprint ocs__dashboard-card-spaced-sm" role="status" aria-live="polite"></p>
                             </div>
                             <p class="ocs__text ocs__dashboard-fineprint">Translation powered by Google Translate.</p>
                         </div>

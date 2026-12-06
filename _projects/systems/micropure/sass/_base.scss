@@ -52,19 +52,50 @@ a.ocs__event:hover { border-color: var(--pref-accent-color); }
   > .ocs__btn:last-child { align-self: flex-start; margin-top: auto; }
 }
 
-// Video with a caption under it (Technology page EHP clip). Tall clip, so it is capped in height.
+// EHP clip as micropuregenomics.com shows it: a "science window" (navy, rounded, the clip filling it
+// with its dark field) with a caption bar along the bottom. The caption bar is shared with the home hero.
 .mp-video {
   margin: 1.25rem 0 0;
+  figcaption { margin-top: 0.6rem; }
+}
+.mp-video__window {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+  border-radius: 18px;
+  background: $mp-site-navy;
+
   video {
     display: block;
-    width: auto;
-    max-width: 100%;
-    max-height: 70vh;
-    margin: 0 auto;
-    border-radius: 0.75rem;
-    background: var(--panel);
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+    opacity: 0.83;
+    @media (max-width: 600px) { height: 320px; }
   }
-  figcaption { margin-top: 0.6rem; text-align: center; }
+}
+.mp-video-caption {
+  position: absolute;
+  right: 25px;
+  bottom: 20px;
+  left: 25px;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: $mp-white;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  &:hover, &:focus-visible { color: $mp-panel-gold; }
+}
+.mp-video-caption__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: $mp-panel-gold;
 }
 
 // Founders beside their story (About page): headshot, then name and role.

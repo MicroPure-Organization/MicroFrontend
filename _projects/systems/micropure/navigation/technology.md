@@ -33,11 +33,14 @@ categories: [Capstone]
       <div class="ocs__grid-cell ocs__grid-cell--accent"><strong>02 · Purify and concentrate</strong><p>Flow and an electric field hold DNA near the inlet while proteins and other material pass through.</p></div>
       <div class="ocs__grid-cell"><strong>03 · Recover the DNA</strong><p>The purified, concentrated DNA is collected, ready for the next step toward sequencing.</p></div>
     </div>
-    <!-- The EHP demo clip: the core of what MicroPure does. -->
+    <!-- The EHP demo clip in a "science window", as on micropuregenomics.com: the core of what MicroPure does. -->
     <figure class="mp-video" id="ehp-demo">
-      <video src="{{ '/images/projects/micropure/ehp-demo.mp4' | relative_url }}" width="638" height="694"
-        controls muted loop playsinline preload="metadata"></video>
-      <figcaption class="ocs__text">EHP in action. Under a microscope, the glowing points are fluorescently labeled DNA moving under flow and an electric field (10-second clip, no sound).</figcaption>
+      <div class="mp-video__window">
+        <video src="{{ '/images/projects/micropure/ehp-demo.mp4' | relative_url }}" autoplay muted loop playsinline preload="metadata"
+          aria-label="MicroPure EHP microscopy demonstration"></video>
+        <a class="mp-video-caption" href="{{ '/images/projects/micropure/ehp-demo.mp4' | relative_url }}" target="_blank" rel="noopener"><span><i class="mp-video-caption__dot"></i>EHP · Microscopy demonstration</span><span>View ↗</span></a>
+      </div>
+      <figcaption class="ocs__text">Under a microscope, the glowing points are fluorescently labeled DNA moving under flow and an electric field (10-second clip, no sound).</figcaption>
     </figure>
   </section>
 

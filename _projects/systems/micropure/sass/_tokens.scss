@@ -28,6 +28,11 @@ $mp-header-tokens: (
 );
 
 // Headings use the company's display font; body text follows --pref-font-family.
+// micropuregenomics.com's EHP video treatment: its navy overlay and the near-black behind the clip.
+$mp-site-navy: #243fa3;
+$mp-video-black: #020b08;
+$mp-white: #fff; // caption text on the clip
+
 // Error text (head-tracking status); the brand has no red of its own.
 $mp-error: #f87171;
 

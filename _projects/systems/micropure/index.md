@@ -23,7 +23,11 @@ author: Krish Kelageri, Jasan Boprai, Shourya Patel
 
   <!-- Problem, promise, and the two main next steps in one glance (findings: Clarity, Connection) -->
   <section class="ocs__card mp-hero" id="mission">
-    <div>
+    <!-- The EHP clip fills the hero behind the text, as on micropuregenomics.com: the heart of the
+         company's purpose, so it leads the page. Silent, so it can play on its own. -->
+    <video class="mp-hero__video" src="{{ mp_images }}ehp-demo.mp4" autoplay muted loop playsinline preload="metadata"
+      aria-label="Microscopy footage of MicroPure's EHP demonstration"></video>
+    <div class="mp-hero__content">
       <p class="ocs__badge">Next generation sample preparation</p>
       <h1>Discovery shouldn't wait on <em>preparation.</em></h1>
       <p class="ocs__lead">µPrep purifies DNA and RNA in one cartridge, with no beads, filters, or gels.</p>
@@ -32,13 +36,7 @@ author: Krish Kelageri, Jasan Boprai, Shourya Patel
         <a class="ocs__btn large" href="{{ mp_root }}partner/#contact">Start a conversation</a>
       </div>
     </div>
-    <!-- The EHP clip is the heart of the company's purpose, so it leads the page. Silent, so it can play on its own. -->
-    <figure class="mp-hero__media">
-      <video class="mp-hero__picture" src="{{ mp_images }}ehp-demo.mp4" width="638" height="694"
-        autoplay muted loop playsinline preload="metadata"
-        aria-label="Microscope clip of glowing, fluorescently labeled DNA moving during EHP"></video>
-      <figcaption><a href="{{ mp_root }}technology/#ehp-demo">EHP in action: see how it works →</a></figcaption>
-    </figure>
+    <a class="mp-video-caption mp-video-caption--hero" href="{{ mp_root }}technology/#ehp-demo" aria-label="Watch the full EHP demonstration"><span><i class="mp-video-caption__dot"></i>Actual EHP microscopy footage</span><span class="mp-video-caption__view">↗</span></a>
   </section>
 
   <!-- Hub: one picture card per section, with a one-line description and a status line

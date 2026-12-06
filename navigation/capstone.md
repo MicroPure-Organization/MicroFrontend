@@ -307,14 +307,14 @@ document.addEventListener('DOMContentLoaded', function(){
        </div>
    </div>
   
-     <!-- SRFSC Website Redesign Examples (CSP, 2026/2027) -->
-     <div class="ocs__grid-cell CSP" data-year="2026-2027" data-page-url="{{ '/capstone/srfsc/' | relative_url }}">
-       <a href="{{ '/capstone/srfsc/' | relative_url }}">
-         <div class="ocs__image-frame ocs__image-frame--thumbnail capstone-card-placeholder">SRFSC</div>
+     <!-- MicroPure Genomics Website (CSP, 2026/2027) -->
+     <div class="ocs__grid-cell CSP" data-year="2026-2027" data-page-url="{{ '/capstone/micropure/' | relative_url }}">
+       <a href="{{ '/capstone/micropure/' | relative_url }}">
+         <div class="ocs__image-frame ocs__image-frame--thumbnail capstone-card-placeholder">MicroPure</div>
        </a>
        <div>
-         <h3><a href="{{ '/capstone/srfsc/' | relative_url }}">SRFSC Website Redesign Examples</a></h3>
-         <p>Visual mockup examples showing how the Scripps Ranch Fire Safe Council website could be redesigned for clarity, urgency, and action.</p>
+         <h3><a href="{{ '/capstone/micropure/' | relative_url }}">MicroPure Genomics Website</a></h3>
+         <p>A redesign of the MicroPure Genomics website that explains, in one scroll, why sample preparation holds genomics back and how EHP makes it simpler and gentler. <a href="{{ '/' | relative_url }}">See the live site</a>.</p>
          <p>Team: Krish Kelageri, Jasan Boprai, Shourya Patel</p>
        </div>
    </div>

@@ -32,8 +32,13 @@ author: Krish Kelageri, Jasan Boprai, Shourya Patel
         <a class="ocs__btn large" href="{{ mp_root }}partner/#contact">Start a conversation</a>
       </div>
     </div>
-    <img class="mp-hero__picture" src="{{ mp_images }}hero-cartridge.svg" width="480" height="320"
-      alt="A µPrep cartridge: DNA gathers at the inlet while the rest of the sample flows out">
+    <!-- The EHP clip is the heart of the company's purpose, so it leads the page. Silent, so it can play on its own. -->
+    <figure class="mp-hero__media">
+      <video class="mp-hero__picture" src="{{ mp_images }}ehp-demo.mp4" width="638" height="694"
+        autoplay muted loop playsinline preload="metadata"
+        aria-label="Microscope clip of glowing, fluorescently labeled DNA moving during EHP"></video>
+      <figcaption><a href="{{ mp_root }}technology/#ehp-demo">EHP in action: see how it works →</a></figcaption>
+    </figure>
   </section>
 
   <!-- Hub: one picture card per section, with a one-line description and a status line

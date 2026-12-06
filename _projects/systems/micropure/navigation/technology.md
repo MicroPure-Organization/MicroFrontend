@@ -33,6 +33,12 @@ categories: [Capstone]
       <div class="ocs__grid-cell ocs__grid-cell--accent"><strong>02 · Purify and concentrate</strong><p>Flow and an electric field hold DNA near the inlet while proteins and other material pass through.</p></div>
       <div class="ocs__grid-cell"><strong>03 · Recover the DNA</strong><p>The purified, concentrated DNA is collected, ready for the next step toward sequencing.</p></div>
     </div>
+    <!-- The EHP demo clip: the core of what MicroPure does. -->
+    <figure class="mp-video" id="ehp-demo">
+      <video src="{{ '/images/projects/micropure/ehp-demo.mp4' | relative_url }}" width="638" height="694"
+        controls muted loop playsinline preload="metadata"></video>
+      <figcaption class="ocs__text">EHP in action. Under a microscope, the glowing points are fluorescently labeled DNA moving under flow and an electric field (10-second clip, no sound).</figcaption>
+    </figure>
   </section>
 
   <section class="ocs__card" id="microprep">

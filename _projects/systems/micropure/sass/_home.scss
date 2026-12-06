@@ -46,6 +46,14 @@ $mp-hub-picture: 72px;
   .ocs__btn.alert-yellow.fill { border-color: $mp-panel-gold; background: $mp-panel-gold; color: $mp-panel-ink; }
 }
 
+// Hero clip (ehp-demo.mp4) with a one-line link to the Technology page under it.
+.mp-hero__media {
+  margin: 0;
+  figcaption { margin-top: 0.5rem; font-size: 0.85rem; text-align: center; }
+  figcaption a { color: $mp-panel-gold; }
+}
+video.mp-hero__picture { border-radius: 0.75rem; object-fit: cover; background: $mp-panel-ink; }
+
 // Hero picture: scales with its column but never makes the hero taller than one screen allows.
 .mp-hero__picture {
   display: block;

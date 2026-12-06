@@ -21,6 +21,15 @@ categories: [Capstone]
     <p class="ocs__lead">Around 2016, Dr. Jason Butler's research group at the University of Florida discovered Electro-Hydrodynamic Purification (EHP): a way to separate, concentrate, and purify molecules using electric fields and fluid flow, without the beads, columns, or gels most methods rely on.</p>
     <p>Dr. Ryan Montes worked with Butler on that science at UF, then built industry experience where genomics meets microfluidics. He saw EHP as more than a purification step: it could anchor a fully integrated microfluidic platform for genomic sample preparation.</p>
     <p>In 2021 Montes and Butler co-founded MicroPure Genomics, with Montes as CEO. Since then the company has added its own work in fluid handling, thermal control, and molecular processing on top of EHP, building toward µPrep.</p>
+    <div class="mp-founders">
+      {%- for person in site.data.micropure.team.founders %}
+      {%- assign plain_name = person.name | split: "," | first %}
+      <figure>
+        <img src="{{ '/images/projects/micropure/' | append: person.photo | relative_url }}" width="160" height="160" alt="{{ plain_name | escape }}" loading="lazy">
+        <figcaption><strong>{{ person.name | escape }}</strong><span class="ocs__text">{{ person.role | escape }}</span></figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
     <div class="ocs__links"><a class="ocs__btn small" href="https://che.ufl.edu/alumni-spotlight-ryan-j-montes-ph-d/" target="_blank" rel="noopener noreferrer">Read the founders' story (UF)</a></div>
   </section>
 

@@ -1,8 +1,9 @@
 # MicroPure Genomics people, summarized from the Team view of micropuregenomics.com (read 2026-12-01).
+# photo (optional) is a file in _projects/systems/micropure/images/; founders use their headshots from micropuregenomics.com.
 # Used by the redesign's Team page (/micropure/team/) and the capstone page. link is each person's LinkedIn.
 founders:
-  - { name: "Ryan J. Montes, Ph.D.", role: "CEO & Co-Founder", text: "Invented MicroPure's EHP-based approach to sample preparation and leads the company's vision and commercialization.", link: "https://www.linkedin.com/in/ryanjmontes27/" }
-  - { name: "Jason E. Butler, Ph.D.", role: "CTO & Co-Founder", text: "Professor of chemical engineering at the University of Florida who discovered EHP and has researched it for over 25 years.", link: "https://www.linkedin.com/in/jason-e-butler-b5707b236/" }
+  - { name: "Ryan J. Montes, Ph.D.", role: "CEO & Co-Founder", text: "Invented MicroPure's EHP-based approach to sample preparation and leads the company's vision and commercialization.", link: "https://www.linkedin.com/in/ryanjmontes27/", photo: "founder-ryan-montes.jpg" }
+  - { name: "Jason E. Butler, Ph.D.", role: "CTO & Co-Founder", text: "Professor of chemical engineering at the University of Florida who discovered EHP and has researched it for over 25 years.", link: "https://www.linkedin.com/in/jason-e-butler-b5707b236/", photo: "founder-jason-butler.jpg" }
 leadership:
   - { name: "Mike Nguyen", role: "Head of Engineering", text: "25+ years building genomic instruments and microfluidics, including at Illumina and Omniome (now PacBio).", link: "https://www.linkedin.com/in/mike-nguyen-1762283/" }
   - { name: "Swati Ranade, Ph.D.", role: "Head of Science", text: "20+ years developing and commercializing genomics technologies such as NGS, single-cell, and spatial tools.", link: "https://www.linkedin.com/in/swati-ranade-ph-d-pmp-8b77821/" }

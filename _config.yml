@@ -21,7 +21,7 @@ description: "MicroPure Genomics is building µPrep: simpler, gentler DNA and RN
 # Origin the site is served from (no trailing slash); canonical URLs, the sitemap, and share
 # links are built as url + baseurl. Change to https://mpg.opencodingsociety.com once that custom
 # domain serves the site (and the deploy workflow gives this repository an empty baseurl).
-url: "https://micropure-organization.github.io"
+url: "https://mpg.opencodingsociety.com" # the site's custom domain (CNAME); canonical links and the sitemap use it
 # lang is the page's HTML language code (must be "en", not "en_US"); locale is the social-card locale.
 lang: en
 locale: en_US

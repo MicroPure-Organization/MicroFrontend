@@ -74,12 +74,13 @@ Pictures are original SVG illustrations in `images/` (`hero-cartridge.svg`, `car
 dated today or later show under "Coming up" on the calendar; the newest past entry is the
 Calendar card's status line on the home page. No backend is needed.
 
-## Member accounts (switched off)
+## Member accounts
 
-Login, sign-up, profile, and settings are wired up but switched off: `micropure_account_api_url`
-in `_config.yml` is empty, so the pages say accounts are coming soon and send nothing anywhere.
-To switch them on, deploy a MicroPure accounts backend over HTTPS and set that origin (scheme and
-host, no `/api` or trailing slash). The pages expect:
+Login, sign-up, profile, and settings talk to the MicroPure backend
+(`MicroPure-Organization/MicroBackend`, routes in `api/micropure.py`) at the origin in
+`micropure_account_api_url` in `_config.yml` (scheme and host, no `/api` or trailing slash).
+Set it to `""` to switch accounts off: the pages then say accounts are coming soon and send
+nothing anywhere. The pages expect:
 
 - `GET /api/login` returns `{ "service": "micropure-accounts", "status": "ready", "accounts_available": true }`.
 - `POST /api/login` with `{ uid, password }` sets the auth cookie; `DELETE /api/login` signs out.

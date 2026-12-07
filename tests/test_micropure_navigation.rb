@@ -101,9 +101,11 @@ class MicropureNavigationTest
     refute_includes html, 'mp-brand__name'
   end
 
-  def test_member_accounts_start_switched_off
+  def test_member_accounts_use_the_https_backend
     config = YAML.load_file(File.join(@root, '_config.yml'))
-    raise 'micropure_account_api_url must stay empty until a MicroPure backend is deployed' unless config['micropure_account_api_url'] == ''
+    url = config['micropure_account_api_url']
+    # Empty switches accounts off; otherwise an HTTPS origin only (credentials are sent to it).
+    raise 'micropure_account_api_url must be "" or an https:// origin with no path' unless url.match?(%r{\A(https://[a-z0-9.-]+)?\z})
     # Only the configured origin is used, never a localhost fallback (no backend runs there).
     line = File.read(File.join(@root, 'assets/js/api/config.js'))[/export const micropureAccountURI = .*$/]
     raise 'config.js does not export micropureAccountURI' unless line
@@ -227,7 +229,7 @@ end
 %w[test_links_keep_baseurl_and_active_state test_config_changes_labels_destinations_and_kanban
    test_placement_switches_between_sidebar_and_top_bar test_top_bar_can_replace_site_header
    test_section_sidebar_follows_config test_site_header_shows_header_links_and_micropure_login
-   test_member_accounts_start_switched_off test_settings_page_has_account_and_every_preference_control
+   test_member_accounts_use_the_https_backend test_settings_page_has_account_and_every_preference_control
    test_calendar_data_is_valid test_pages_use_ocs_grammar_and_sass_only test_seo_baseline].each do |name|
   test = MicropureNavigationTest.new
   test.setup

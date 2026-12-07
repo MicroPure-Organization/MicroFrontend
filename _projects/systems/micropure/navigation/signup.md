@@ -27,7 +27,7 @@ categories: [Capstone]
         </label>
         <label for="mp-signup-password">Password
           <input id="mp-signup-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="200" aria-describedby="mp-signup-password-hint">
-          <span id="mp-signup-password-hint" class="ocs__text">At least 12 characters.</span>
+          <span id="mp-signup-password-hint" class="ocs__text">At least 12 characters, with an uppercase letter, a lowercase letter, a number, and one of ! @ # $ % ^ &amp; * ( ) ~ `</span>
         </label>
         <label for="mp-signup-confirm">Confirm password
           <input id="mp-signup-confirm" name="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="200">

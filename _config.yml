@@ -35,10 +35,11 @@ owner_name: Open Coding Society
 github_username: open-coding-society 
 github_repo: "pages"
 baseurl: ""
-# MicroPure member accounts (login, signup, profile). Set this to the HTTPS origin of a deployed
-# MicroPure accounts backend (scheme and host, no /api or trailing slash). While it is empty,
-# the login pages show that accounts are coming soon and send nothing anywhere.
-micropure_account_api_url: ""
+# MicroPure member accounts (login, signup, profile): the HTTPS origin of the backend
+# (MicroPure-Organization/MicroBackend, api/micropure.py), scheme and host, no /api or trailing
+# slash. Set it to "" to switch accounts off: the pages then say accounts are coming soon and send
+# nothing anywhere.
+micropure_account_api_url: "https://mpg-api.opencodingsociety.com"
 
 # MicroPure redesign navigation: edit labels, destinations, and ordering here, then rebuild.
 # Paths below are relative to root; active matches each page's nav include key.

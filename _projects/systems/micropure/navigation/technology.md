@@ -36,7 +36,7 @@ categories: [Capstone]
     <!-- The EHP demo clip in a "science window", as on micropuregenomics.com: the core of what MicroPure does. -->
     <figure class="mp-video" id="ehp-demo">
       <div class="mp-video__window">
-        <video src="{{ '/images/projects/micropure/ehp-demo.mp4' | relative_url }}" autoplay muted loop playsinline preload="metadata"
+        <video src="{{ '/images/projects/micropure/ehp-demo.mp4' | relative_url }}" poster="{{ '/images/projects/micropure/ehp-poster.jpg' | relative_url }}" autoplay muted loop playsinline preload="metadata"
           aria-label="MicroPure EHP microscopy demonstration"></video>
         <a class="mp-video-caption" href="{{ '/images/projects/micropure/ehp-demo.mp4' | relative_url }}" target="_blank" rel="noopener"><span><i class="mp-video-caption__dot"></i>EHP · Microscopy demonstration</span><span>View ↗</span></a>
       </div>

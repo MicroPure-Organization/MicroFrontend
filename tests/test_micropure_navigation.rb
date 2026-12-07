@@ -196,6 +196,21 @@ class MicropureNavigationTest
     assert_includes File.read(File.join(@root, '_includes/head-custom.html')), '<meta name="robots" content="noindex">'
     assert_includes File.read(File.join(@root, 'robots.txt')), 'Sitemap: {{ "/sitemap.xml" | absolute_url }}'
     assert_includes File.read(File.join(@root, 'sitemap.xml')), 'unless doc.noindex'
+    # HTML lang must be a language code ("en"), not a locale ("en_US").
+    raise "lang must be 'en' (got #{config['lang'].inspect})" unless config['lang'] == 'en'
+    # Only MicroPure pages are indexed; the template pages get noindex.
+    seo = config['micropure_seo']
+    raise 'micropure_seo.index_only_micropure must be on' unless seo && seo['index_only_micropure'] == true
+    head = File.read(File.join(@root, '_includes/head-custom.html'))
+    assert_includes head, 'unless page.url contains "/micropure/"'
+    %w[favicon favicon_png apple_touch_icon].each do |key|
+      file = File.join(project, 'images', File.basename(seo[key].to_s))
+      raise "Missing #{key} (#{seo[key]})" unless File.exist?(file)
+    end
+    # Rich results (breadcrumbs, video, people, papers, events) come from one include in the footer.
+    assert_includes File.read(File.join(project, 'navigation/mp-footer.html')), 'mp-structured-data.html'
+    data = File.read(File.join(project, 'navigation/mp-structured-data.html'))
+    %w[BreadcrumbList VideoObject Person ScholarlyArticle Event].each { |type| assert_includes data, %("@type": "#{type}") }
   end
 
   def test_placement_switches_between_sidebar_and_top_bar

@@ -1,0 +1,122 @@
+{%- comment -%}
+  Structured data (schema.org JSON-LD) for search engines, on every MicroPure page through
+  mp-footer.html. Every page gets breadcrumbs (Home › page). Pages with something search engines
+  can show as a rich result add it:
+    home, technology  the EHP demonstration video (VideoObject)
+    team              the people (Person, works for MicroPure)
+    research          the six papers (ScholarlyArticle)
+    calendar          Event entries that give a location (Event)
+  The home page's Organization data is mp-organization-ld.html. Facts come from _data/micropure/.
+{%- endcomment -%}
+{%- assign mp_root = site.micropure_navigation.root -%}
+{%- assign home_url = "/" | absolute_url -%}
+{%- assign org = '{"@type": "Organization", "name": "MicroPure Genomics, Inc.", "url": "https://micropuregenomics.com/"}' -%}
+{%- assign page_name = page.title | split: ":" | first | strip -%}
+
+{%- if page.url != "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ home_url | jsonify }} },
+    { "@type": "ListItem", "position": 2, "name": {{ page_name | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+  ]
+}
+</script>
+{%- endif %}
+
+{%- if page.url == "/" or page.url contains "/technology/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "MicroPure EHP microscopy demonstration",
+  "description": "Actual microscopy footage of Electro-Hydrodynamic Purification (EHP): fluorescently labeled DNA moving under fluid flow and an electric field, the physics behind MicroPure's µPrep sample-preparation platform.",
+  "thumbnailUrl": [{{ "/images/projects/micropure/ehp-poster.jpg" | absolute_url | jsonify }}],
+  "contentUrl": {{ "/images/projects/micropure/ehp-demo.mp4" | absolute_url | jsonify }},
+  "uploadDate": "2026-12-06",
+  "duration": "PT10S",
+  "publisher": {{ org }}
+}
+</script>
+{%- endif %}
+
+{%- if page.url contains "/team/" %}
+{%- assign team = site.data.micropure.team %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {%- for group in team %}{% assign people = group[1] %}
+    {%- for person in people %}
+    {
+      "@type": "Person",
+      "name": {{ person.name | split: "," | first | jsonify }},
+      "jobTitle": {{ person.role | jsonify }},
+      "description": {{ person.text | jsonify }},
+      {%- if person.photo %}
+      "image": {{ "/images/projects/micropure/" | append: person.photo | absolute_url | jsonify }},
+      {%- endif %}
+      "sameAs": [{{ person.link | jsonify }}],
+      {% if person.role contains "Advisor" %}"affiliation"{% else %}"worksFor"{% endif %}: {{ org }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif %}
+
+{%- if page.url contains "/research/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {%- for paper in site.data.micropure.research.papers %}
+    {
+      "@type": "ScholarlyArticle",
+      "headline": {{ paper.title | jsonify }},
+      "author": {{ paper.authors | jsonify }},
+      "datePublished": "{{ paper.year }}",
+      "isPartOf": { "@type": "Periodical", "name": {{ paper.venue | jsonify }} },
+      "abstract": {{ paper.summary | jsonify }},
+      "url": {{ paper.doi | jsonify }},
+      "sameAs": {{ paper.doi | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif %}
+
+{%- if page.url contains "/calendar/" %}
+{%- comment -%} Google only shows events with a place, so only Event entries with a location are listed. {%- endcomment -%}
+{%- assign events = "" | split: "" %}
+{%- for entry in site.data.micropure.calendar.entries %}
+  {%- if entry.type == "Event" and entry.location %}{% assign events = events | push: entry %}{% endif %}
+{%- endfor %}
+{%- if events.size > 0 %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {%- for entry in events %}
+    {
+      "@type": "Event",
+      "name": {{ entry.title | jsonify }},
+      "startDate": "{{ entry.date }}",
+      "description": {{ entry.detail | jsonify }},
+      "location": { "@type": "Place", "name": {{ entry.location | jsonify }}, "address": {{ entry.location | jsonify }} },
+      {%- if entry.href %}
+      "url": {{ entry.href | jsonify }},
+      {%- endif %}
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "organizer": {{ org }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif %}
+{%- endif %}

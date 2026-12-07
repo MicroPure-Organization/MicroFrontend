@@ -25,7 +25,7 @@ author: Krish Kelageri, Jasan Boprai, Shourya Patel
   <section class="ocs__card mp-hero" id="mission">
     <!-- The EHP clip fills the hero behind the text, as on micropuregenomics.com: the heart of the
          company's purpose, so it leads the page. Silent, so it can play on its own. -->
-    <video class="mp-hero__video" src="{{ mp_images }}ehp-demo.mp4" autoplay muted loop playsinline preload="metadata"
+    <video class="mp-hero__video" src="{{ mp_images }}ehp-demo.mp4" poster="{{ mp_images }}ehp-poster.jpg" autoplay muted loop playsinline preload="metadata"
       aria-label="Microscopy footage of MicroPure's EHP demonstration"></video>
     <div class="mp-hero__content">
       <p class="ocs__badge">Next generation sample preparation</p>

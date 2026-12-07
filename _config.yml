@@ -22,7 +22,9 @@ description: "MicroPure Genomics is building µPrep: simpler, gentler DNA and RN
 # links are built as url + baseurl. Change to https://mpg.opencodingsociety.com once that custom
 # domain serves the site (and the deploy workflow gives this repository an empty baseurl).
 url: "https://micropure-organization.github.io"
-lang: en_US
+# lang is the page's HTML language code (must be "en", not "en_US"); locale is the social-card locale.
+lang: en
+locale: en_US
 # jekyll-seo-tag: the organization behind the site, for search results and link previews.
 social:
   name: MicroPure Genomics
@@ -40,6 +42,20 @@ micropure_account_api_url: ""
 
 # MicroPure redesign navigation: edit labels, destinations, and ordering here, then rebuild.
 # Paths below are relative to root; active matches each page's nav include key.
+# Search engines (SEO) for the MicroPure site.
+micropure_seo:
+  # true: only MicroPure pages (/, /micropure/..., /capstone/micropure/) may appear in search
+  # results; the leftover OCS template pages (lessons, games, tools) get a noindex tag.
+  index_only_micropure: true
+  # Tab and home-screen icons: the µ from the company logo.
+  favicon: /images/projects/micropure/favicon.svg
+  favicon_png: /images/projects/micropure/favicon-32.png
+  apple_touch_icon: /images/projects/micropure/apple-touch-icon.png
+# Google Search Console: once MicroPure verifies the site, put its HTML-tag code here
+# (jekyll-seo-tag writes the google-site-verification meta tag).
+# webmaster_verifications:
+#   google: ""
+
 micropure_navigation:
   root: /micropure/
   # header: the site links are drawn only in the site's top bar (header_links below); the

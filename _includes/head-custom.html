@@ -1,8 +1,23 @@
-{%- if page.noindex %}
-<!-- Kept out of search results (front matter `noindex: true`, e.g. account pages) -->
+{%- comment -%}
+  Search engines. A page stays out of search results when its front matter says `noindex: true`
+  (account pages), or when micropure_seo.index_only_micropure is on and it is not a MicroPure page
+  (/, /micropure/..., /capstone/micropure/): the leftover OCS template pages.
+{%- endcomment -%}
+{%- assign mp_seo = site.micropure_seo -%}
+{%- assign robots_noindex = page.noindex -%}
+{%- if mp_seo.index_only_micropure and page.url != "/" -%}
+  {%- unless page.url contains "/micropure/" -%}{%- assign robots_noindex = true -%}{%- endunless -%}
+{%- endif -%}
+{%- if robots_noindex %}
 <meta name="robots" content="noindex">
 {%- endif %}
 
+{%- if mp_seo.favicon %}
+<!-- MicroPure tab and home-screen icons (the µ from the company logo) -->
+<link rel="icon" href="{{ mp_seo.favicon | relative_url }}" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ mp_seo.favicon_png | relative_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ mp_seo.apple_touch_icon | relative_url }}">
+{%- else %}
 <!-- Favicon for browser tabs and bookmarks -->
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
 
@@ -12,6 +27,8 @@
 <!-- Support for modern browsers and pinned tabs -->
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
+{%- endif %}
+<meta name="theme-color" content="#243fa3">
 
 <!-- Google Fonts - commonly used across the site -->
 <link rel="preconnect" href="https://fonts.googleapis.com">

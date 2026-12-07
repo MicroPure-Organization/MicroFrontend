@@ -8,9 +8,10 @@
 #   detail   one sentence
 #   amount   optional, shown as a tag (funding awards)
 #   href     optional source or event link
+#   location optional, for Event entries: city or venue (search engines list an event only with one)
 #
 # Example upcoming event:
-#   - { date: "2027-02-08", title: "AGBT 2027", type: Event, detail: "Meet the team at the Advances in Genome Biology and Technology meeting.", href: "https://www.agbt.org/" }
+#   - { date: "2027-02-08", title: "AGBT 2027", type: Event, location: "Orlando, FL", detail: "Meet the team at the Advances in Genome Biology and Technology meeting.", href: "https://www.agbt.org/" }
 entries:
   - { date: "2023-02-22", title: "First NSF SBIR award", type: Funding, amount: "$274,199", detail: "NSF SBIR Phase I for rapid, end-to-end sample preparation for sequencing.", href: "https://www.sbir.gov/awards/201649" }
   - { date: "2025-05-04", title: "Meet Ryan Montes (UF)", type: Press, detail: "University of Florida alumni spotlight on the path from campus research to MicroPure.", href: "https://che.ufl.edu/alumni-spotlight-ryan-j-montes-ph-d/" }

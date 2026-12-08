@@ -71,6 +71,7 @@ Nav:
   - { label: "Team", href: "#team" }
   - { label: "Findings", href: "#redesign" }
   - { label: "Visitor flow", href: "#flow" }
+  - { label: "Group responsibilities", href: "#team-responsibilities" }
   - { label: "Arya CPT plan", href: "#arya-cpt" }
   - { label: "Kanban board", href: "#kanban" }
   - { label: "Live redesign", href: "/" }
@@ -123,3 +124,33 @@ AryaCPT:
   sources:
     - { label: "College Board student task directions", href: "https://apcentral.collegeboard.org/media/pdf/ap-csp-student-task-directions.pdf" }
     - { label: "Portfolio requirements and 2027 deadline", href: "https://apstudents.collegeboard.org/digital-portfolios/submit-ap-csp-work" }
+
+TeamResponsibilities:
+- name: Shourya Patel
+  focus: Home page and service integration
+  plan: Develop the home page, backend accounts, search-engine visibility (SEO), and connections between the frontend
+    and backend.
+- name: Krish Kelageri
+  focus: Design and project presentation
+  plan: Lead the visual redesign, capstone page, and media management so the project has a consistent presentation.
+- name: Jasan Boprai
+  focus: Preferences and deployment
+  plan: Build language search and Settings preview, and manage deployment so users can customize and access the
+    site.
+- name: Arya Taghavi Zargar
+  focus: Calendar usability and accessibility
+  plan: Build calendar category filters, test phone layouts, and improve keyboard and assistive-technology access.
+CPTRequirements:
+- 'Class time: at least nine hours; submit code, video, and Personalized Project Reference (PPR).'
+- 'Code: one PDF containing all code and comments; credit outside and AI contributions.'
+- 'Program: input and corresponding output; a stored-and-used collection that manages complexity.'
+- 'Procedure: student-developed, named, with meaningful parameter(s), return type if needed, and a call; sequencing,
+  selection, and iteration inside its body. Built-in handlers alone do not qualify.'
+- 'Video: independently made; show input, functionality, and output; at most one minute and 30 MB; MP4/MOV/WEBM/AVI/WMV;
+  no identifying information or voice narration.'
+- 'PPR: independently made, readable screenshots (at least 10-point text); four segments showing procedure definition,
+  its call, list storage, and use of that same list; no comments or course content.'
+- 'Integrity: acknowledge sources and assistance, understand submitted code, and extend starter code with new functionality.
+  Keep the video and PPR individual.'
+- 'Submission: mark all three components final and complete originality attestations by April 30, 2027, 11:59 p.m.
+  Eastern. Prepare to explain the program in exam written responses.'

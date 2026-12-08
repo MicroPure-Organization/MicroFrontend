@@ -125,6 +125,18 @@
 {% endfor %}</div>
 </div>
 
+<section class="ocs__card" id="team-responsibilities" aria-labelledby="team-responsibilities-heading">
+<h2 class="ocs__section-title" id="team-responsibilities-heading">Who is doing what</h2>
+<p>Our shared goal is a clear, connected MicroPure website. These are planned areas of responsibility; each student must identify and explain their own CPT contribution.</p>
+<div class="ocs__grid ocs__grid--card">
+{% for member in data.TeamResponsibilities %}<div class="ocs__grid-cell">
+<h3>{{ member.name | escape }}</h3>
+<strong>{{ member.focus | escape }}</strong>
+<p>{{ member.plan | escape }}</p>
+</div>{% endfor %}
+</div>
+</section>
+
 {% assign cpt = data.AryaCPT %}
 <section class="ocs__card" id="arya-cpt" aria-labelledby="arya-cpt-heading">
 <h2 class="ocs__section-title" id="arya-cpt-heading">{{ cpt.title | escape }}</h2>
@@ -144,6 +156,9 @@
 </div>
 <h3 class="ocs__section-title">How the work supports CPT requirements</h3>
 <p>{{ cpt.cpt | escape }}</p>
+<h3 class="ocs__section-title">Specific College Board Create task requirements</h3>
+<p>2026–27 planning checklist, summarized from the official student directions. The source documents govern the final submission.</p>
+<ul class="ocs__entity-list">{% for requirement in data.CPTRequirements %}<li>{{ requirement | escape }}</li>{% endfor %}</ul>
 <p class="ocs__callout">{{ cpt.submission | escape }}</p>
 <div class="ocs__links">
 <a class="ocs__btn accent fill" href="{{ cpt.issue }}" target="_blank" rel="noopener noreferrer">View Arya's CPT issue and acceptance criteria</a>

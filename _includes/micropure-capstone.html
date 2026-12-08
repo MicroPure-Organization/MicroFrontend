@@ -125,6 +125,32 @@
 {% endfor %}</div>
 </div>
 
+{% assign cpt = data.AryaCPT %}
+<section class="ocs__card" id="arya-cpt" aria-labelledby="arya-cpt-heading">
+<h2 class="ocs__section-title" id="arya-cpt-heading">{{ cpt.title | escape }}</h2>
+<p class="ocs__status-pill">{{ cpt.status | escape }}</p>
+<p>{{ cpt.summary | escape }}</p>
+<ul class="ocs__entity-list">{% for step in cpt.steps %}<li>{{ step | escape }}</li>{% endfor %}</ul>
+<h3 class="ocs__section-title">Before and proposed after</h3>
+<div class="ocs__grid ocs__grid--card">
+<figure class="ocs__grid-cell">
+<img src="{{ cpt.before | relative_url }}" alt="Actual MicroPure calendar before category filtering: month controls and category key only" loading="lazy" width="1280" height="720">
+<figcaption>Before: deployed calendar captured December 8, 2026.</figcaption>
+</figure>
+<figure class="ocs__grid-cell">
+<img src="{{ cpt.after | relative_url }}" alt="Proposed desktop and phone calendar with Funding filter, result counts, and reset controls" loading="lazy" width="1400" height="940">
+<figcaption>Proposed after: design concept, not a completed feature.</figcaption>
+</figure>
+</div>
+<h3 class="ocs__section-title">How the work supports CPT requirements</h3>
+<p>{{ cpt.cpt | escape }}</p>
+<p class="ocs__callout">{{ cpt.submission | escape }}</p>
+<div class="ocs__links">
+<a class="ocs__btn accent fill" href="{{ cpt.issue }}" target="_blank" rel="noopener noreferrer">View Arya's CPT issue and acceptance criteria</a>
+{% for source in cpt.sources %}<a class="ocs__btn" href="{{ source.href }}" target="_blank" rel="noopener noreferrer">{{ source.label | escape }}</a>{% endfor %}
+</div>
+</section>
+
 <div id="kanban">
 {% include ocs_kanban_board.html url=data.Kanban.href title=data.Kanban.title %}
 </div>

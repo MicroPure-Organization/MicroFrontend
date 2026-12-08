@@ -6,7 +6,7 @@ Title: "MicroPure Genomics Website"
 TeamName: "MicroPure Genomics"
 Badge: "CSP Capstone 2026-2027"
 Tagline: "A site that explains, in one scroll, why sample preparation holds genomics back and how MicroPure's EHP technology makes it simpler and gentler."
-Team: ["Krish Kelageri", "Jasan Boprai", "Shourya Patel"]
+Team: ["Krish Kelageri", "Jasan Boprai", "Shourya Patel", "Arya Taghavi Zargar"]
 Callout: "A stronger site should make deep science feel approachable: a visitor who has never heard of electro-hydrodynamics should leave knowing the problem, the idea, and how to start a conversation."
 
 # Project board for planning and tracking the work.
@@ -71,6 +71,7 @@ Nav:
   - { label: "Team", href: "#team" }
   - { label: "Findings", href: "#redesign" }
   - { label: "Visitor flow", href: "#flow" }
+  - { label: "Arya CPT plan", href: "#arya-cpt" }
   - { label: "Kanban board", href: "#kanban" }
   - { label: "Live redesign", href: "/" }
   - { label: "Original site", href: "https://micropuregenomics.com/" }
@@ -103,3 +104,22 @@ Flow:
   - "Understands the sample-prep problem"
   - "Sees how EHP and µPrep are different"
   - "Starts a conversation with MicroPure"
+
+
+AryaCPT:
+  title: "Arya Taghavi Zargar - CPT"
+  status: "Planned: calendar filters, phone testing, accessibility"
+  summary: "Arya will add All, Funding, Company, Press, and Event filters to the calendar, synchronize the month and event lists, and show clear result counts, reset controls, and empty states. Phone and keyboard testing will check that visitors can use these features on smaller screens and with assistive technology."
+  issue: "https://github.com/MicroPure-Organization/MicroFrontend/issues/11"
+  before: "/images/cpt/arya/calendar-before.png"
+  after: "/images/cpt/arya/calendar-after-concept.png"
+  steps:
+    - "Develop a parameterized filtering procedure that traverses the calendar-entry list and chooses matching categories."
+    - "Connect user category input to matching event output, with selected-state and polite result announcements."
+    - "Test All, one category, empty input, no matches, month changes, and reset; keep the original event data intact."
+    - "Record phone-width checks at 320, 375, and 390 CSS pixels, 200% zoom, visible focus, keyboard operation, and screen-reader feedback."
+  cpt: "Planned CPT evidence: category input, matching visual/text output, an event list that manages complexity, and a student-developed procedure with meaningful parameters, a call, sequencing, selection, and iteration. The implementation and evidence still need to be developed and verified by Arya."
+  submission: "College Board requires a code PDF, an independently created demonstration video, and an independently created Personalized Project Reference. The PPR must omit comments and course content. Attribute outside and AI assistance in the code; this public planning page is not a PPR or final AP response."
+  sources:
+    - { label: "College Board student task directions", href: "https://apcentral.collegeboard.org/media/pdf/ap-csp-student-task-directions.pdf" }
+    - { label: "Portfolio requirements and 2027 deadline", href: "https://apstudents.collegeboard.org/digital-portfolios/submit-ap-csp-work" }

@@ -1,0 +1,32 @@
+// ---------- "Get to know MicroPure" game (navigation/game.md, js/orgGame.js) ----------
+// Answers stack as full-width buttons; orgGame.js marks the right one with `accent fill` and a
+// wrong pick with data-state="wrong".
+.mp-game__progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mp-game__question {
+  margin: 1rem 0 0.75rem;
+}
+
+.mp-game__options {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 40rem;
+
+  .ocs__btn {
+    justify-content: flex-start;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .ocs__btn:disabled { cursor: default; }
+  .ocs__btn[data-state="wrong"] {
+    border-color: $mp-error;
+    text-decoration: line-through;
+  }
+}
+
+.mp-game__learned li + li { margin-top: 0.4rem; }

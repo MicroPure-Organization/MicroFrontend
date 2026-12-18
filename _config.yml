@@ -89,6 +89,7 @@ micropure_navigation:
     - { title: About, path: "about/", active: about }
     - { title: Team, path: "team/", active: team }
     - { title: Partner with us, path: "partner/", active: partner }
+    - { title: Get to know MicroPure, path: "game/", active: game }
   # header_title: label of the Login button in the site header (opens the MicroPure login).
   # settings_path: where the member's name in the site header leads once they are signed in.
   account: { title: Sign in, header_title: Login, path: "login/", profile_path: "profile/", profile_title: My profile, settings_path: "settings/" }

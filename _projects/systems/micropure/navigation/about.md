@@ -69,7 +69,7 @@ categories: [Capstone]
       <div class="ocs__grid-cell"><strong>Gentler</strong><p>Purification that keeps long DNA intact for long-read sequencing.</p></div>
       <div class="ocs__grid-cell ocs__grid-cell--accent"><strong>Wider reach</strong><p>Integrated prep that could bring genomics to more labs and settings.</p></div>
     </div>
-    <div class="ocs__links"><a class="ocs__btn accent fill" href="{{ mp_root }}team/">Meet the team</a></div>
+    <div class="ocs__links"><a class="ocs__btn accent fill" href="{{ mp_root }}team/">Meet the team</a> <a class="ocs__btn" href="{{ mp_root }}game/">Test what you know: play the game</a></div>
   </section>
 
   {% include projects/micropure/mp-footer.html %}

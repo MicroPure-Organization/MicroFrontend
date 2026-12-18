@@ -122,6 +122,7 @@ body:has(.mp-nav--replaces-header) .site-header {
   @import "calendar";
   @import "forms";
   @import "preferences";
+  @import "game";
 }
 
 // The home page keeps to one screen, so it starts closer to the top bar.

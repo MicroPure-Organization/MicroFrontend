@@ -31,6 +31,19 @@
   .ocs__btn[type="submit"] { justify-self: start; }
 }
 
+// Partner inquiry: two fields per row on wide screens and a shorter message box, so the
+// whole form fits on one screen. (Email and LinkedIn are already in the page footer.)
+.mp-form--wide { max-width: 44rem; }
+.mp-form__row {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+.mp-form--wide textarea { min-height: 5.5rem; }
+
+// Partner paths: title and one line per card, so all four fit in two short rows.
+.mp-partner-paths .ocs__nav-card { gap: 0.25rem; padding-block: 0.85rem; }
+
 // The profile quiz: one bordered group per question, one row per choice.
 .mp-quiz { display: grid; gap: 1rem; }
 .mp-quiz fieldset {
